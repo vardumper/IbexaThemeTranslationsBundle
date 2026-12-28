@@ -61,9 +61,18 @@ The bundle, its configuration, routes, and migrations are registered automatical
 
 > Pin the major: `^1.1.0` stays on the Ibexa 5 line, `^2.0.0` on the Ibexa 6 line. An unversioned `composer require` picks the newest release (currently 2.0.0), which requires Ibexa 6.
 
+### 3. Run Migrations
+
+```bash
+bin/console doctrine:migrations:migrate
+```
+
 ### 4. Configure DeepL (optional)
 
-DeepL auto-translate works out of the box once a key is set — free keys (ending in `:fx`) and pro keys are detected automatically:
+DeepL auto-translate works out of the box once a key is set — free keys (ending
+in `:fx`) and pro keys are detected automatically. No third-party bundle or
+client registry is involved; the key is read from this bundle's own
+configuration:
 
 ```yaml
 # config/packages/ibexa_theme_translations.yaml
@@ -72,11 +81,12 @@ ibexa_theme_translations:
         auth_key: '%env(DEEPL_AUTH_KEY)%'
 ```
 
-### 3. Run Migrations
-
 ```bash
-bin/console doctrine:migrations:migrate
+# .env
+DEEPL_AUTH_KEY=your-key-here:fx
 ```
+
+Leave the key empty (the default) to keep DeepL buttons disabled.
 
 ---
 
