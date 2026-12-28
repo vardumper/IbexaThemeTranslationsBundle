@@ -8,20 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Per-major release trees: `ibexa-5` (1.x) and `ibexa-6` (2.0.0); `main` tracks the newest green tree.
+- CI workflow (`.github/workflows/ci.yml`): Pest with `--min=50` coverage, PHPStan and ECS on PHP 8.3/8.4/8.5.
+- `docs/adr/`, `PLAN.md`, `GLOSSARY.md`, `docs/ibexa-6-delta.md` documenting the per-tree port.
+- `ibexa_theme_translations.deepl.auth_key` configuration (see below).
 - Self-hosted Symfony Flex recipe (`flex/index.json` + `flex/recipes/`): installing the bundle now automatically registers it in `config/bundles.php`, copies the Doctrine entity mapping and routes into `config/`, and copies the migrations into the project's `migrations/` directory.
 
 ### Changed
 
-- **Breaking (installation)**: Projects installing via Symfony Flex must point Flex at this repository's recipe endpoint **before** `composer require`, because the bundle is proprietary and not listed in the public recipe index:
-
-  ```bash
-  composer config extra.symfony.endpoint https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/main/flex/index.json
-  ```
-
-  Earlier README versions documented `composer require` alone as sufficient for the full setup. In practice, Symfony Flex only auto-registered the bundle class (via its auto-generated recipe); the Doctrine mapping, routes, and migrations were never copied, so those manual steps were still required. Projects that installed manually (or already have the endpoint configured) are unaffected.
-
+- **Breaking**: DeepL no longer requires `ibexa/automated-translation`. The bundle now calls the DeepL API directly with Guzzle (`Client\Deepl`, free/pro endpoint from the `:fx` key suffix). Set the key via `ibexa_theme_translations.deepl.auth_key`; previously it was configured through the `ibexa_automated_translation` client registry. The `Client\Deepl` service is always registered and `DeeplTranslationService::isConfigured()` reflects whether a key is set.
+- **Breaking**: PHP floor raised to `>=8.3` (ibexa-5) / `>=8.5` (ibexa-6); Symfony `^7.4` / `^8.1`; Ibexa `^5.0` / `^6.0`. Ibexa 4.x and Symfony 5.4.x are dropped.
+- Homogenized layout: `config/` moved to `src/Resources/config/`, `templates/` to `src/Resources/views/` (Twig namespace `@IbexaThemeTranslations`).
+- Composer Git Hooks (cghooks) replaced by a `core.hooksPath` hook installation.
+- ibexa-6: Doctrine ORM 3 / DBAL 4, `Query::toIterable()` (ORM 3 removed `iterate()`), Symfony 8 named-argument validator constraints.
+- **Breaking (installation)**: Projects installing via Symfony Flex must point Flex at this repository's recipe endpoint **before** `composer require`, because the bundle is proprietary and not listed in the public recipe index: `composer config extra.symfony.endpoint https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/main/flex/index.json`. Earlier README versions documented `composer require` alone as sufficient; in practice Flex only auto-registered the bundle class, so the Doctrine mapping, routes and migrations still had to be copied manually. Projects that installed manually (or already have the endpoint configured) are unaffected.
 - Removed the redundant `flex/recipe/manifest.json`; the recipe manifest now lives in `flex/recipes/vardumper.ibexa-theme-translations-bundle.1.0.json`.
 
 ### Fixed
 
+- Admin menu: the "Theme Translations" main-menu item had no icon; it now registers the `translation-language` icon (verified against both Ibexa 5 and 6 icon sprites).
+- PHPStan: removed `method_exists($query, 'onEachResult')` branch in the export action.
 - Admin UI: Accept, Revert, and Deepl Translate icons did not render (hardcoded `ibexaicons` sprite references replaced with `ibexa_icon_path()`).
+
+### Removed
+
+- `ibexa/automated-translation` dependency (both trees; no Ibexa 6.0 release exists).
+
