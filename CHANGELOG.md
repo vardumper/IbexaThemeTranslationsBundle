@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-28
+
+### Added
+
+- CI: `.github/workflows/flex-update.yml` syncs the `flex/` recipe from the
+  codebase to the `flex/main` branch on every push touching `flex/**`, stamping
+  the recipe's `ref` with the triggering commit.
+
+### Fixed
+
+- Flex recipe: the endpoint now resolves from the `flex/main` branch
+  (`flex/main/flex/index.json`) and the recipe `ref` points at the current
+  release commit instead of a pre-homogenization commit whose routes file used
+  the old `config/routes.yaml` path.
+- README: endpoint, version pins (`^1.1.0` / `^2.0.0`) and DeepL `auth_key`
+  configuration.
+
+
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
