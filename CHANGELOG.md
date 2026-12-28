@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.4] - 2026-12-28
+
+### Fixed
+
+- CI: `code-style` and `static-analysis` jobs used PHP 8.3 on the ibexa-6
+  tree, whose lock requires PHP >= 8.5 — they now run PHP 8.5 on ibexa-6.
+- Dependency Track / Trivy workflow: SBOM commit now follows the
+  AutomaticMigrationsBundle pattern (push-only, `main`/`ibexa-5`/`ibexa-6`
+  guard, diff-quiet check, `pull --rebase`, no force-push) so a post-release
+  SBOM commit never rewrites history and Packagist version immutability
+  holds; `setup-trivy` bumped to `v0.3.1` and the job runs PHP 8.5.
+
+
+
 ## [2.0.3] - 2026-12-28
 
 ### Fixed
