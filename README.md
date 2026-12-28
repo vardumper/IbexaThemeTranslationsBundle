@@ -22,19 +22,20 @@ This is a bundle for Ibexa DXP. It allows managing string translations for use i
 While there are a couple of i18n concepts pre-included with Ibexa, they lack a user interface. So here's a simple Doctrine ORM based approach with a UI, string search, Deepl integration, and very basic approval flow for translation editors.
 
 ## Requirements
-* Ibexa DXP 5.0 (see `ibexa-6` branch for Ibexa 6.0)
-* Ibexa DXP >= v4.4
-* Ibexa Automated Translations installed, activated and configured [ibexa/automated-translation](https://packagist.org/packages/ibexa/automated-translation) if you want to use Deepl Translations
+
+* **Ibexa 5 line (`^1.1.0`)**: Ibexa DXP `^5.0`, PHP `>=8.3`, Symfony `^7.4`
+* **Ibexa 6 line (`^2.0.0`)**: Ibexa DXP `^6.0`, PHP `>=8.5`, Symfony `^8.1`
+* DeepL is optional and needs no extra package — set `ibexa_theme_translations.deepl.auth_key` (see below)
 
 ## Features
-* Supports Deepl Free API Key - by replacing the Ibexas' default Deepl Client
+* Supports DeepL (free `:fx` and pro keys) via a direct Guzzle client — no `ibexa/automated-translation` dependency
 * 3-layered caching: OPCache via static PHP Array and Redis if available
 * Event Listeners warm caches when there are changes
 * Brings a console command for cache warming
 * Supports headless frontends by providing JSON and Typescript language files
 * Allows importing/exporting translations to and from CSV
 * Supports Doctrine Fixtures to pre-popultae translations.
-* Supports Ibexa DXP v5.0+ and v4.4+
+* Supports Ibexa DXP 5.0 (`^1.1.0`) and 6.0 (`^2.0.0`)
 
 ## Installation
 
@@ -43,16 +44,33 @@ While there are a couple of i18n concepts pre-included with Ibexa, they lack a u
 This bundle is proprietary and requires Ibexa DXP, so its [Flex recipe](https://symfony.com/doc/current/setup/flex_private_recipes.html) is not part of the public recipe index — it is hosted in this repository:
 
 ```bash
-composer config extra.symfony.endpoint https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/main/flex/index.json
+composer config extra.symfony.endpoint https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/flex/main/flex/index.json
 ```
 
 ### 2. Install the bundle
 
 ```bash
-composer require vardumper/ibexa-theme-translations-bundle
+# Ibexa 5 projects:
+composer require "vardumper/ibexa-theme-translations-bundle:^1.1.0"
+
+# Ibexa 6 projects:
+composer require "vardumper/ibexa-theme-translations-bundle:^2.0.0"
 ```
 
 The bundle, its configuration, routes, and migrations are registered automatically.
+
+> Pin the major: `^1.1.0` stays on the Ibexa 5 line, `^2.0.0` on the Ibexa 6 line. An unversioned `composer require` picks the newest release (currently 2.0.0), which requires Ibexa 6.
+
+### 4. Configure DeepL (optional)
+
+DeepL auto-translate works out of the box once a key is set — free keys (ending in `:fx`) and pro keys are detected automatically:
+
+```yaml
+# config/packages/ibexa_theme_translations.yaml
+ibexa_theme_translations:
+    deepl:
+        auth_key: '%env(DEEPL_AUTH_KEY)%'
+```
 
 ### 3. Run Migrations
 
