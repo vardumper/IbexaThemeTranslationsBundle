@@ -40,6 +40,34 @@ it('adds the translations menu item when the user has setup/system_info access',
     $subscriber->onMainMenuConfigure($event);
 });
 
+it('registers an icon for the translations menu item', function () {
+    $menuItemFactory = $this->getMockBuilder(MenuItemFactory::class)
+        ->disableOriginalConstructor()
+        ->getMock();
+    $permissionResolver = $this->createMock(PermissionResolver::class);
+    $permissionResolver->method('hasAccess')->with('setup', 'system_info')->willReturn(true);
+
+    $adminItem = $this->createMock(ItemInterface::class);
+    $adminItem->expects($this->once())->method('addChild');
+
+    $createdItem = $this->createMock(ItemInterface::class);
+    $menuItemFactory->expects($this->once())->method('createItem')
+        ->willReturnCallback(function (string $name, array $options) use ($createdItem) {
+            expect($options['extras']['icon'])->toBe('translation-language');
+
+            return $createdItem;
+        });
+
+    $rootMenu = $this->createMock(ItemInterface::class);
+    $rootMenu->method('getChild')->willReturn($adminItem);
+
+    $factory = $this->createMock(FactoryInterface::class);
+    $event = new ConfigureMenuEvent($factory, $rootMenu);
+
+    $subscriber = new MainMenuEventSubscriber($menuItemFactory, $permissionResolver);
+    $subscriber->onMainMenuConfigure($event);
+});
+
 it('does not add the menu item when the user lacks setup/system_info access', function () {
     $menuItemFactory = $this->getMockBuilder(MenuItemFactory::class)
         ->disableOriginalConstructor()

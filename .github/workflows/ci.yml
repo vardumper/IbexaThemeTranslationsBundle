@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ibexa-5, ibexa-6]
+  pull_request:
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["8.5"]' || '["8.3", "8.4", "8.5"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: xdebug
+          tools: composer:v2
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ matrix.php }}-
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-scripts
+      - name: Run tests with coverage
+        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --min=50
+  code-style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist --no-scripts
+      - run: vendor/bin/ecs check --ansi --no-progress-bar
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist --no-scripts
+      - run: vendor/bin/phpstan --memory-limit=1G --no-progress

@@ -1,4 +1,4 @@
 /vendor/
-/coverage-report/cghooks.lock
 /coverage-report/
-/.dsh
+/cghooks.lock
+.dsh

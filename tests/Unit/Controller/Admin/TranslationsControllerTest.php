@@ -656,17 +656,40 @@ it('inlineSaveAction updates the entity and returns success', function () {
 // ─── exportAction ────────────────────────────────────────────────────────────
 
 it('exportAction returns a streamed CSV response with correct headers', function () {
-    // Anonymous Query subclass (parent ctor needs an EM) that emulates ORM 3.1+'s
-    // onEachResult() so the controller's row-mapping logic runs without a database.
-    $query = new class extends Doctrine\ORM\Query {
+    // Anonymous Query subclass (parent ctor needs an EM) that stubs iterate()
+    // so the controller's row-mapping logic runs without a database.
+    $query = new class() extends Doctrine\ORM\Query {
         public function __construct()
         {
             // Intentionally skip parent constructor for pure unit testing.
         }
 
-        public function onEachResult(callable $callback): void
+        public function iterate($parameters = null, $hydrationMode = self::HYDRATE_OBJECT): Doctrine\ORM\Internal\Hydration\IterableResult
         {
-            $callback(['id' => 1, 'transKey' => 'hello', 'languageCode' => 'eng-GB', 'translation' => 'Hello']);
+            $hydrator = new class() extends Doctrine\ORM\Internal\Hydration\AbstractHydrator {
+                private bool $consumed = false;
+
+                public function __construct()
+                {
+                    // Intentionally skip parent constructor for pure unit testing.
+                }
+
+                public function hydrateRow()
+                {
+                    if ($this->consumed) {
+                        return false;
+                    }
+                    $this->consumed = true;
+
+                    return ['id' => 1, 'transKey' => 'hello', 'languageCode' => 'eng-GB', 'translation' => 'Hello'];
+                }
+
+                protected function hydrateAllData()
+                {
+                }
+            };
+
+            return new Doctrine\ORM\Internal\Hydration\IterableResult($hydrator);
         }
     };
 

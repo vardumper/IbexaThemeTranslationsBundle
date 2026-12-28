@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr;
 use Doctrine\ORM\QueryBuilder;
-use Doctrine\Persistence\ManagerRegistry;
 use vardumper\IbexaThemeTranslationsBundle\Entity\Translation;
 use vardumper\IbexaThemeTranslationsBundle\Repository\TranslationRepository;
 
@@ -119,7 +118,7 @@ it('findByFilter throws on invalid status', function () {
     [$qb] = makeQbWithQuery([]);
     $repo = makeTranslationRepo($qb);
 
-    expect(fn() => $repo->findByFilter(status: 'bad-status'))->toThrow(Exception::class, 'Invalid status');
+    expect(fn () => $repo->findByFilter(status: 'bad-status'))->toThrow(Exception::class, 'Invalid status');
 });
 
 it('findByFilter falls back to id and ASC for invalid sort params', function () {

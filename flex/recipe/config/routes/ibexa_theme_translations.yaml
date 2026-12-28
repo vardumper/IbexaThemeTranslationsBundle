@@ -1,2 +1,2 @@
 ibexa_theme_translations:
-    resource: '@IbexaThemeTranslationsBundle/config/routes.yaml'
+    resource: '@IbexaThemeTranslationsBundle/src/Resources/config/routes.yaml'

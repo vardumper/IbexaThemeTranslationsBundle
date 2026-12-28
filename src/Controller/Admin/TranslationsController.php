@@ -73,14 +73,7 @@ final class TranslationsController extends Controller
         ]);
 
         // Paginate at the SQL level instead of loading every matching row into memory.
-        $adapter = new class(
-            $this->translationRepository,
-            (string) ($vals['languageCode'] ?? ''),
-            (string) ($vals['status'] ?? ''),
-            (string) ($vals['search'] ?? ''),
-            $sortBy,
-            $sortDir,
-        ) implements AdapterInterface {
+        $adapter = new class($this->translationRepository, (string) ($vals['languageCode'] ?? ''), (string) ($vals['status'] ?? ''), (string) ($vals['search'] ?? ''), $sortBy, $sortDir, ) implements AdapterInterface {
             public function __construct(
                 private readonly TranslationRepository $repository,
                 private readonly string $languageCode,
@@ -499,15 +492,9 @@ final class TranslationsController extends Controller
                     ]);
                 };
 
-                if (method_exists($query, 'onEachResult')) { /* Doctrine ORM 3.1+ */
-                    $query->onEachResult(static function (array $row) use ($writeRow): void {
+                foreach ($query->iterate() as $row) {
+                    if (\is_array($row)) {
                         $writeRow($row);
-                    });
-                } else {
-                    foreach ($query->iterate() as $row) {
-                        if (\is_array($row)) {
-                            $writeRow($row);
-                        }
                     }
                 }
 

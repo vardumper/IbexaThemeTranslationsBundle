@@ -22,7 +22,7 @@ This is a bundle for Ibexa DXP. It allows managing string translations for use i
 While there are a couple of i18n concepts pre-included with Ibexa, they lack a user interface. So here's a simple Doctrine ORM based approach with a UI, string search, Deepl integration, and very basic approval flow for translation editors.
 
 ## Requirements
-* Ibexa DXP >= v5.0
+* Ibexa DXP 5.0 (see `ibexa-6` branch for Ibexa 6.0)
 * Ibexa DXP >= v4.4
 * Ibexa Automated Translations installed, activated and configured [ibexa/automated-translation](https://packagist.org/packages/ibexa/automated-translation) if you want to use Deepl Translations
 
@@ -92,7 +92,7 @@ doctrine:
 ```yaml
 # config/routes/ibexa_theme_translations.yaml
 ibexa_theme_translations:
-    resource: '@IbexaThemeTranslationsBundle/config/routes.yaml'
+    resource: '@IbexaThemeTranslationsBundle/src/Resources/config/routes.yaml'
 ```
 
 ### Copy Migrations

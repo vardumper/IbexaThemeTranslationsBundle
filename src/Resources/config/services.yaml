@@ -5,14 +5,14 @@ services:
 
     # Auto-register all bundle services
     vardumper\IbexaThemeTranslationsBundle\:
-        resource: '../src/'
+        resource: '../../'
         exclude:
-            - '../src/DependencyInjection/'
-            - '../src/Entity/'
-            - '../src/IbexaThemeTranslationsBundle.php'
+            - '../../DependencyInjection/'
+            - '../../Entity/'
+            - '../../IbexaThemeTranslationsBundle.php'
             # Registered only in services.redis.yaml (when the Redis tier is enabled);
             # auto-registering it unconditionally would break autowiring of its $cache/$prefix args.
-            - '../src/Cache/RedisTranslationCache.php'
+            - '../../Cache/RedisTranslationCache.php'
 
     # Cache: Static Array (Tier 1)
     vardumper\IbexaThemeTranslationsBundle\Cache\StaticArrayTranslationCache:

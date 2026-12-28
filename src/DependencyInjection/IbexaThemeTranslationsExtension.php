@@ -21,7 +21,7 @@ final class IbexaThemeTranslationsExtension extends Extension
         $container->setParameter('ibexa_theme_translations.redis.enabled', $config['redis']['enabled']);
         $container->setParameter('ibexa_theme_translations.redis.prefix', $config['redis']['prefix']);
 
-        $loader = new YamlFileLoader($container, new FileLocator(\dirname(__DIR__, 2) . '/config'));
+        $loader = new YamlFileLoader($container, new FileLocator(\dirname(__DIR__) . '/Resources/config'));
         $loader->load('services.yaml');
 
         // The Redis tier needs a Redis adapter in the host app; only register it when enabled.

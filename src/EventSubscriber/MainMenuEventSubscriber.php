@@ -52,6 +52,10 @@ final class MainMenuEventSubscriber implements EventSubscriberInterface
                     'linkAttributes' => [
                         'class' => 'custom-menu-item-link',
                     ],
+                    'extras' => [
+                        'icon' => 'translation-language',
+                        'orderNumber' => 145,
+                    ],
                 ]
             )
         );

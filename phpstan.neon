@@ -8,8 +8,4 @@ parameters:
         - vendor
         - tests
         - flex
-    scanFiles:
-    earlyTerminatingMethodCalls:
-    ignoreErrors:
     reportUnmatchedIgnoredErrors: false
-    universalObjectCratesClasses:

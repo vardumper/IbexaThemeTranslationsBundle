@@ -13,16 +13,16 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ibexa/core": "^4.4|^5.0.5|^6.0-dev",
-        "ibexa/admin-ui": "^4.4|^5.0.5|^6.0-dev",
-        "symfony/framework-bundle": "^5.4|^6.0|^7.0|^8.0",
-        "symfony/cache": "^5.4|^6.0|^7.0|^8.0",
-        "symfony/console": "^5.4|^6.0|^7.0|^8.0",
-        "symfony/form": "^5.4|^6.0|^7.0|^8.0",
-        "symfony/validator": "^5.4|^6.0|^7.3.11|^8.0",
-        "doctrine/orm": "^2.11|^3.0",
-        "doctrine/doctrine-bundle": "^2.7.2|^3.0",
+        "php": ">=8.3",
+        "ibexa/core": "^5.0",
+        "ibexa/admin-ui": "^5.0",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/cache": "^7.4",
+        "symfony/console": "^7.4",
+        "symfony/form": "^7.4",
+        "symfony/validator": "^7.4",
+        "doctrine/orm": "^2.11",
+        "doctrine/doctrine-bundle": "^2.7.2",
         "twig/twig": "^3.23",
         "league/csv": "^9.28",
         "pagerfanta/pagerfanta": "^2.0|^3.8|^4.0",
@@ -30,16 +30,15 @@
         "guzzlehttp/guzzle": "^7.10|^8.0",
         "guzzlehttp/promises": "^2.3|^3.0",
         "nyholm/psr7": "^1.8.2",
-        "symfony/security-csrf": "^5.4|^6.0|^7.0|^8.0"
+        "symfony/security-csrf": "^7.4"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1.40",
         "friendsofphp/php-cs-fixer": "^3.94.2",
-        "brainmaestro/composer-git-hooks": "dev-master",
         "rector/swiss-knife": "^2.3.5",
         "symplify/easy-coding-standard": "^13.0.4",
         "pestphp/pest": ">=4.4.1",
-        "ibexa/automated-translation": "^4.4|^5.0.5|5.0.x-dev",
+        "ibexa/automated-translation": "^5.0.5",
         "doctrine/doctrine-fixtures-bundle": "^3.5|^4.3.1",
         "phpmd/phpmd": "^2.15"
     },
@@ -50,7 +49,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "vardumper\\IbexaThemeTranslationsBundle\\": "tests/"
+            "vardumper\\IbexaThemeTranslationsBundle\\Tests\\": "tests/"
         }
     },
     "extra": {
@@ -59,38 +58,35 @@
         },
         "symfony": {
             "endpoint": "https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/main/flex/index.json"
-        },
-        "hooks": {
-            "pre-commit": [
-                ".githooks/pre-commit"
-            ],
-            "commit-msg": [
-                ".githooks/commit-msg"
-            ],
-            "pre-push": [
-                ".githooks/pre-push"
-            ]
         }
     },
     "config": {
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.3.0"
         }
     },
     "scripts": {
-        "check-cs": "vendor/bin/ecs check --ansi",
-        "fix-cs": "vendor/bin/ecs check --no-ansi --fix",
+        "check-cs": "vendor/bin/ecs check",
+        "fix-cs": "vendor/bin/ecs check --fix",
         "phpstan": "phpstan --memory-limit=1G",
-        "post-install-cmd": "@git-hooks-init",
-        "post-update-cmd": "@git-hooks-update",
+        "post-install-cmd": [
+            "@git-hooks-init"
+        ],
+        "post-update-cmd": [
+            "@git-hooks-init"
+        ],
         "swiss-knife-check-conflicts": "vendor/bin/swiss-knife check-conflicts ./src",
         "swiss-knife-check-commented-code": "vendor/bin/swiss-knife check-commented-code ./src --line-limit 4",
         "swiss-knife-find-multi-classes": "vendor/bin/swiss-knife find-multi-classes ./src",
         "swiss-knife-finalize-classes": "vendor/bin/swiss-knife finalize-classes ./src",
         "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src",
-        "git-hooks-init": "vendor/bin/cghooks add --ignore-lock",
-        "git-hooks-update": "vendor/bin/cghooks update"
+        "git-hooks-init": "git config core.hooksPath .githooks",
+        "test": "vendor/bin/pest",
+        "test:unit": "vendor/bin/pest --testsuite=Unit"
     },
     "repositories": [
         {
