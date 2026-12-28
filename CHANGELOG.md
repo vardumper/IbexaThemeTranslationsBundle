@@ -9,11 +9,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `{{ variable }}` placeholders in stored translation values are interpolated
-  from the Twig context when rendering via the `l10n` filter, e.g. a stored
-  value `Hello {{ name }}!` renders as `Hello World!` with `name` set in the
-  template. Only plain variable paths (`{{ user.name }}`, `{{ items[0] }}`)
-  are substituted; other Twig expressions and unresolvable placeholders are
-  left untouched.
+  from the Twig context when rendering via the `l10n` filter (#3). The filter
+  now requests the template context (`needs_context`), and a new
+  `Twig\PlaceholderInterpolator` substitutes plain variable paths
+  (`{{ name }}`, `{{ user.name }}`, `{{ items[0] }}`) in the resolved value —
+  current language, language override, and default-language fallback alike —
+  e.g. a stored value `Hello {{ name }}!` renders as `Hello World!` with
+  `name` set in the template. Only variable paths are substituted; other Twig
+  expressions (filters, function calls, operators) and placeholders without a
+  matching context variable are left untouched, so DB content can never
+  execute Twig code. See the new README "Usage" section.
 
 ## [1.1.3] - 2026-12-28
 
