@@ -57,7 +57,7 @@
             "dev-ibexa-6": "2.0.x-dev"
         },
         "symfony": {
-            "endpoint": "https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/main/flex/index.json"
+            "endpoint": "https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/flex/main/flex/index.json"
         }
     },
     "config": {
