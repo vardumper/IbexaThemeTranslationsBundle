@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Ibexa\Contracts\AutomatedTranslation\Exception\ClientNotConfiguredException;
 use vardumper\IbexaThemeTranslationsBundle\Client\Deepl;
 
-uses(PHPUnit\Framework\TestCase::class);
+uses(PHPUnit\Framework\TestCase::class)->beforeEach(function () { if (!\class_exists(Ibexa\Contracts\AutomatedTranslation\Client\ClientInterface::class)) { $this->markTestSkipped('ibexa/automated-translation has no Ibexa 6.0 release'); } });
 
 class FakeDeeplResponseBody
 {

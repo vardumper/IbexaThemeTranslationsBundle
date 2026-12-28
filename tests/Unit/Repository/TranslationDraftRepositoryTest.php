@@ -25,7 +25,7 @@ function makeDraftRepo(QueryBuilder $qb): TranslationDraftRepository
 
 function makeDraftQb(array $result = []): QueryBuilder
 {
-    $query = testMock(Doctrine\ORM\AbstractQuery::class);
+    $query = testMock(Doctrine\ORM\Query::class);
     $query->method('getResult')->willReturn($result);
 
     $qb = testMock(QueryBuilder::class);

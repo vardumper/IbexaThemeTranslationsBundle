@@ -35,7 +35,7 @@ function makeQbWithQuery(array $result = [], array $scalarResult = [], mixed $on
     $query->method('getSingleScalarResult')->willReturn($singleScalar);
 
     $expr = testMock(Expr::class);
-    $expr->method('exists')->willReturn('EXISTS_SUBQUERY');
+    $expr->method('exists')->willReturn(testMock(Doctrine\ORM\Query\Expr\Func::class));
 
     $qb = testMock(QueryBuilder::class);
     $qb->method('select')->willReturnSelf();
@@ -177,7 +177,7 @@ it('findByFilter pending uses an exists subquery', function () {
     [$qb] = makeQbWithQuery([]);
     $qb->expects(testMock(PHPUnit\Framework\TestCase::class)->atLeastOnce())
         ->method('andWhere')
-        ->with('EXISTS_SUBQUERY')
+        ->with($this->isInstanceOf(Doctrine\ORM\Query\Expr\Func::class))
         ->willReturnSelf();
 
     $repo = makeTranslationRepo($qb);
@@ -260,8 +260,7 @@ it('truncate executes the portable DQL delete (no platform-specific auto-increme
 
     $repo = makeTranslationRepo($qb);
 
-    $ref = new ReflectionObject($repo);
-    $prop = $ref->getProperty('_em');
+    $prop = (new ReflectionClass(Doctrine\ORM\EntityRepository::class))->getProperty('em');
     $prop->setAccessible(true);
     $prop->setValue($repo, $em);
 

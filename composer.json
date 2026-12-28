@@ -13,16 +13,16 @@
         }
     ],
     "require": {
-        "php": ">=8.3",
-        "ibexa/core": "^5.0",
-        "ibexa/admin-ui": "^5.0",
-        "symfony/framework-bundle": "^7.4",
-        "symfony/cache": "^7.4",
-        "symfony/console": "^7.4",
-        "symfony/form": "^7.4",
-        "symfony/validator": "^7.4",
-        "doctrine/orm": "^2.11",
-        "doctrine/doctrine-bundle": "^2.7.2",
+        "php": ">=8.5",
+        "ibexa/core": "^6.0",
+        "ibexa/admin-ui": "^6.0",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/cache": "^8.1",
+        "symfony/console": "^8.1",
+        "symfony/form": "^8.1",
+        "symfony/validator": "^8.1",
+        "doctrine/orm": "^3.0",
+        "doctrine/doctrine-bundle": "^3.0",
         "twig/twig": "^3.23",
         "league/csv": "^9.28",
         "pagerfanta/pagerfanta": "^2.0|^3.8|^4.0",
@@ -30,7 +30,7 @@
         "guzzlehttp/guzzle": "^7.10|^8.0",
         "guzzlehttp/promises": "^2.3|^3.0",
         "nyholm/psr7": "^1.8.2",
-        "symfony/security-csrf": "^7.4"
+        "symfony/security-csrf": "^8.1"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1.40",
@@ -38,9 +38,8 @@
         "rector/swiss-knife": "^2.3.5",
         "symplify/easy-coding-standard": "^13.0.4",
         "pestphp/pest": ">=4.4.1",
-        "ibexa/automated-translation": "^5.0.5",
         "doctrine/doctrine-fixtures-bundle": "^3.5|^4.3.1",
-        "phpmd/phpmd": "^2.15"
+        "phpmd/phpmd": "^3.0"
     },
     "autoload": {
         "psr-4": {
@@ -66,7 +65,7 @@
             "php-http/discovery": true
         },
         "platform": {
-            "php": "8.3.0"
+            "php": "8.5.0"
         }
     },
     "scripts": {

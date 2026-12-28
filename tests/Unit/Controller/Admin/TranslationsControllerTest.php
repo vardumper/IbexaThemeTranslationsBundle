@@ -39,6 +39,10 @@ function deeplNotConfigured(): DeeplTranslationService
 /** Build a DeeplTranslationService whose mock client returns the given translation */
 function deeplConfigured(string $returnValue = '<deepl>Hallo</deepl>'): DeeplTranslationService
 {
+    if (!\class_exists(ClientInterface::class)) {
+        throw new \PHPUnit\Framework\SkippedTestSuiteError('ibexa/automated-translation has no Ibexa 6.0 release');
+    }
+
     $client = testMock(ClientInterface::class);
     $client->method('translate')->willReturn($returnValue);
 
@@ -419,6 +423,9 @@ it('deeplTranslateAction returns 422 when no source translation exists for the k
 });
 
 it('deeplTranslateAction returns 502 when DeepL throws an exception', function () {
+    if (!\class_exists(ClientInterface::class)) {
+        throw new \PHPUnit\Framework\SkippedTestSuiteError('ibexa/automated-translation has no Ibexa 6.0 release');
+    }
     $client = $this->createMock(ClientInterface::class);
     $client->method('translate')->willThrowException(new RuntimeException('API error'));
 
@@ -664,32 +671,9 @@ it('exportAction returns a streamed CSV response with correct headers', function
             // Intentionally skip parent constructor for pure unit testing.
         }
 
-        public function iterate($parameters = null, $hydrationMode = self::HYDRATE_OBJECT): Doctrine\ORM\Internal\Hydration\IterableResult
+        public function toIterable(iterable $parameters = [], $hydrationMode = self::HYDRATE_OBJECT): iterable
         {
-            $hydrator = new class() extends Doctrine\ORM\Internal\Hydration\AbstractHydrator {
-                private bool $consumed = false;
-
-                public function __construct()
-                {
-                    // Intentionally skip parent constructor for pure unit testing.
-                }
-
-                public function hydrateRow()
-                {
-                    if ($this->consumed) {
-                        return false;
-                    }
-                    $this->consumed = true;
-
-                    return ['id' => 1, 'transKey' => 'hello', 'languageCode' => 'eng-GB', 'translation' => 'Hello'];
-                }
-
-                protected function hydrateAllData()
-                {
-                }
-            };
-
-            return new Doctrine\ORM\Internal\Hydration\IterableResult($hydrator);
+            yield ['id' => 1, 'transKey' => 'hello', 'languageCode' => 'eng-GB', 'translation' => 'Hello'];
         }
     };
 

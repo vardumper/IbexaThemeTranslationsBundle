@@ -21,9 +21,7 @@ final class TranslationsImportType extends AbstractType
             'required' => true,
             'multiple' => false,
             'constraints' => [
-                new File([
-                    'maxSize' => '10m',
-                ]),
+                new File(maxSize: '10m'),
             ],
         ]);
 

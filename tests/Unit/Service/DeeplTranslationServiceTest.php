@@ -7,7 +7,7 @@ use Ibexa\Contracts\AutomatedTranslation\Client\ClientInterface;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
 use vardumper\IbexaThemeTranslationsBundle\Service\DeeplTranslationService;
 
-uses(PHPUnit\Framework\TestCase::class);
+uses(PHPUnit\Framework\TestCase::class)->beforeEach(function () { if (!\class_exists(Ibexa\AutomatedTranslation\ClientProvider::class)) { $this->markTestSkipped('ibexa/automated-translation has no Ibexa 6.0 release'); } });
 
 it('isConfigured returns false when no client provider is injected', function () {
     $localeConverter = $this->createMock(LocaleConverterInterface::class);

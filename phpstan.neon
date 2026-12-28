@@ -8,4 +8,7 @@ parameters:
         - vendor
         - tests
         - flex
+        # DeepL integration only: ibexa/automated-translation has no Ibexa 6.0 release.
+        - src/Client/Deepl.php
+        - src/Service/DeeplTranslationService.php
     reportUnmatchedIgnoredErrors: false

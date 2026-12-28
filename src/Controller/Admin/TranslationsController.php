@@ -492,7 +492,7 @@ final class TranslationsController extends Controller
                     ]);
                 };
 
-                foreach ($query->iterate() as $row) {
+                foreach ($query->toIterable() as $row) {
                     if (\is_array($row)) {
                         $writeRow($row);
                     }

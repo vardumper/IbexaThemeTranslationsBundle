@@ -37,10 +37,7 @@ final class TranslationType extends AbstractType
             'invalid_message' => 'The key you entered is invalid.',
             'constraints' => [
                 new NotBlank(),
-                new Length([
-                    'min' => 3,
-                    'max' => 255,
-                ]),
+                new Length(min: 3, max: 255),
             ],
         ]);
 
@@ -78,9 +75,7 @@ final class TranslationType extends AbstractType
             'invalid_message' => 'The Translation is invalid.',
             // Must match the DB column length (VARCHAR(1000)) — otherwise long input fails at flush time with a 500.
             'constraints' => [
-                new Length([
-                    'max' => 1000,
-                ]),
+                new Length(max: 1000),
             ],
         ]);
     }
