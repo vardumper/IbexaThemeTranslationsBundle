@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7edd8b68becb073559e5c54a2a0d02f7",
+    "content-hash": "214076bf83b5d18f585e38e7fde9087f",
     "packages": [
         {
             "name": "api-platform/core",
@@ -1766,16 +1766,16 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.5",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
@@ -1821,7 +1821,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -1829,7 +1829,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T16:52:20+00:00"
+            "time": "2026-12-28T15:37:14+00:00"
         },
         {
             "name": "friendsofphp/proxy-manager-lts",
@@ -2178,26 +2178,28 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.2",
+            "version": "8.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
+                "reference": "69dc6662a952afe802faaf64798b6c3da5697fda"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
-                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/69dc6662a952afe802faaf64798b6c3da5697fda",
+                "reference": "69dc6662a952afe802faaf64798b6c3da5697fda",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.5",
-                "guzzlehttp/psr7": "^2.13.9",
-                "php": "^7.2.5 || ^8.0",
+                "guzzlehttp/promises": "^3.3",
+                "guzzlehttp/psr7": "^3.8",
+                "php": "^7.4 || ^8.0",
                 "psr/http-client": "^1.0",
+                "psr/http-factory": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
-                "symfony/polyfill-php80": "^1.25"
+                "symfony/polyfill-php80": "^1.25",
+                "symfony/polyfill-php82": "^1.27"
             },
             "provide": {
                 "psr/http-client-implementation": "1.0"
@@ -2205,10 +2207,10 @@
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
-                "guzzle/client-integration-tests": "3.0.3",
-                "guzzlehttp/test-server": "^0.8",
+                "guzzle/client-integration-tests": "4.0.1",
+                "guzzlehttp/test-server": "^1.1",
                 "php-http/message-factory": "^1.1",
-                "phpunit/phpunit": "^8.5.52 || ^9.6.34",
+                "phpunit/phpunit": "^9.6.34",
                 "psr/log": "^1.1 || ^2.0 || ^3.0"
             },
             "suggest": {
@@ -2224,9 +2226,6 @@
                 }
             },
             "autoload": {
-                "files": [
-                    "src/functions_include.php"
-                ],
                 "psr-4": {
                     "GuzzleHttp\\": "src/"
                 }
@@ -2286,7 +2285,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
+                "source": "https://github.com/guzzle/guzzle/tree/8.9.1"
             },
             "funding": [
                 {
@@ -2302,29 +2301,29 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T16:10:38+00:00"
+            "time": "2026-12-26T19:51:20+00:00"
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.5",
+            "version": "3.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
+                "reference": "04fb16461c6bc5222e5285fd226bf723d8df09fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
-                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/04fb16461c6bc5222e5285fd226bf723d8df09fe",
+                "reference": "04fb16461c6bc5222e5285fd226bf723d8df09fe",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.2.5 || ^8.0",
+                "php": "^7.4 || ^8.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.2",
-                "phpunit/phpunit": "^8.5.52 || ^9.6.34"
+                "phpunit/phpunit": "^9.6.34"
             },
             "type": "library",
             "extra": {
@@ -2370,7 +2369,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.5"
+                "source": "https://github.com/guzzle/promises/tree/3.3.0"
             },
             "funding": [
                 {
@@ -2386,41 +2385,43 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T16:04:05+00:00"
+            "time": "2026-12-26T16:16:33+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.9",
+            "version": "3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
+                "reference": "82a3b59c8ce7768139eb23cc8cf12749466f7252"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
-                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/82a3b59c8ce7768139eb23cc8cf12749466f7252",
+                "reference": "82a3b59c8ce7768139eb23cc8cf12749466f7252",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.2.5 || ^8.0",
-                "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.1 || ^2.0",
-                "ralouphie/getallheaders": "^3.0",
+                "php": "^7.4 || ^8.0",
+                "psr/http-factory": "^1.1",
+                "psr/http-message": "^2.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
-                "symfony/polyfill-php80": "^1.25"
+                "symfony/polyfill-php80": "^1.25",
+                "symfony/polyfill-php82": "^1.27"
             },
             "provide": {
-                "psr/http-factory-implementation": "1.0",
-                "psr/http-message-implementation": "1.0"
+                "psr/http-factory-implementation": "1.1",
+                "psr/http-message-implementation": "2.0"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "http-interop/http-factory-tests": "1.1.0",
                 "jshttp/mime-db": "1.54.0.1",
-                "phpunit/phpunit": "^8.5.52 || ^9.6.34"
+                "php-http/psr7-integration-tests": "^1.5.1",
+                "phpunit/phpunit": "^9.6.34"
             },
             "suggest": {
+                "ext-intl": "Convert internationalized hosts with Idna",
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
             "type": "library",
@@ -2489,7 +2490,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
+                "source": "https://github.com/guzzle/psr7/tree/3.8.0"
             },
             "funding": [
                 {
@@ -2505,7 +2506,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T16:05:29+00:00"
+            "time": "2026-12-25T19:44:44+00:00"
         },
         {
             "name": "ibexa/admin-ui",
@@ -5843,50 +5844,6 @@
             "time": "2024-09-11T13:17:53+00:00"
         },
         {
-            "name": "ralouphie/getallheaders",
-            "version": "3.0.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ralouphie/getallheaders.git",
-                "reference": "120b605dfeb996808c31b6477290a714d356e822"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ralouphie/getallheaders/zipball/120b605dfeb996808c31b6477290a714d356e822",
-                "reference": "120b605dfeb996808c31b6477290a714d356e822",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.6"
-            },
-            "require-dev": {
-                "php-coveralls/php-coveralls": "^2.1",
-                "phpunit/phpunit": "^5 || ^6.5"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/getallheaders.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ralph Khattar",
-                    "email": "ralph.khattar@gmail.com"
-                }
-            ],
-            "description": "A polyfill for getallheaders.",
-            "support": {
-                "issues": "https://github.com/ralouphie/getallheaders/issues",
-                "source": "https://github.com/ralouphie/getallheaders/tree/develop"
-            },
-            "time": "2019-03-08T08:55:37+00:00"
-        },
-        {
             "name": "symfony-cmf/routing",
             "version": "3.0.5",
             "source": {
@@ -9094,6 +9051,86 @@
             ],
             "support": {
                 "source": "https://github.com/symfony/polyfill-php80/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-25T15:50:05+00:00"
+        },
+        {
+            "name": "symfony/polyfill-php82",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php82.git",
+                "reference": "843bbe8b2a7934307b749751eede0f111f5d1cfc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php82/zipball/843bbe8b2a7934307b749751eede0f111f5d1cfc",
+                "reference": "843bbe8b2a7934307b749751eede0f111f5d1cfc",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php82\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.2+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php82/tree/v1.43.0"
             },
             "funding": [
                 {
@@ -13201,295 +13238,6 @@
             "time": "2026-12-03T17:54:29+00:00"
         },
         {
-            "name": "ibexa/automated-translation",
-            "version": "5.0.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/vardumper/automated-translation.git",
-                "reference": "6de0d5e00645e1962aa98d1cbcb6f0797239901b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/vardumper/automated-translation/zipball/6de0d5e00645e1962aa98d1cbcb6f0797239901b",
-                "reference": "6de0d5e00645e1962aa98d1cbcb6f0797239901b",
-                "shasum": ""
-            },
-            "require": {
-                "ext-dom": "*",
-                "ext-libxml": "*",
-                "guzzlehttp/guzzle": "^7.9",
-                "ibexa/admin-ui": "~5.0.0@dev|~6.0.x-dev",
-                "ibexa/core": "~5.0.0@dev|~6.0.x-dev",
-                "ibexa/fieldtype-richtext": "~5.0.0@dev|~6.0.x-dev",
-                "php": "^8.3",
-                "symfony/console": "^7.4|^8.1",
-                "symfony/event-dispatcher": "^7.4|^8.1",
-                "symfony/form": "^7.4|^8.1",
-                "symfony/http-foundation": "^7.4|^8.1",
-                "symfony/routing": "^7.4|^8.1",
-                "symfony/yaml": "^7.4|^8.1"
-            },
-            "require-dev": {
-                "dg/bypass-finals": "^1.3",
-                "ibexa/calendar": "~5.0.x-dev",
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/content-forms": "~5.0.x-dev",
-                "ibexa/design-engine": "~5.0.x-dev",
-                "ibexa/doctrine-migrations": "~5.0.x-dev",
-                "ibexa/doctrine-schema": "~5.0.x-dev",
-                "ibexa/fieldtype-page": "~5.0.x-dev",
-                "ibexa/http-cache": "~5.0.x-dev",
-                "ibexa/migrations": "~5.0.x-dev",
-                "ibexa/notifications": "~5.0.x-dev",
-                "ibexa/rector": "~5.0.x-dev",
-                "ibexa/rest": "~5.0.x-dev",
-                "ibexa/search": "~5.0.x-dev",
-                "ibexa/twig-components": "~5.0.x-dev",
-                "ibexa/user": "~5.0.x-dev",
-                "phpmd/phpmd": "^2.6",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^9.6",
-                "squizlabs/php_codesniffer": "^3.2"
-            },
-            "default-branch": true,
-            "type": "ibexa-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "5.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Ibexa\\AutomatedTranslation\\": "src/lib/",
-                    "Ibexa\\Bundle\\AutomatedTranslation\\": "src/bundle/",
-                    "Ibexa\\Contracts\\AutomatedTranslation\\": "src/contracts/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Ibexa\\Tests\\AutomatedTranslation\\": "tests/lib/",
-                    "Ibexa\\Tests\\Bundle\\AutomatedTranslation\\": "tests/bundle/"
-                }
-            },
-            "scripts": {
-                "fix-cs": [
-                    "php-cs-fixer fix -v --config=.php-cs-fixer.php --show-progress=dots"
-                ],
-                "fix-cs-changed": [
-                    "@fix-cs $(git diff ${GIT_DIFF_BASE:-origin/main} --diff-filter=ACMR --name-only \"*.php\"|paste -sd ' ')"
-                ],
-                "test": [
-                    "phpunit -c phpunit.xml.dist"
-                ],
-                "phpstan": [
-                    "phpstan analyse -c phpstan.neon"
-                ],
-                "check-cs-changed": [
-                    "@fix-cs-changed --dry-run"
-                ],
-                "check-cs": [
-                    "@fix-cs --dry-run"
-                ]
-            },
-            "license": [
-                "(GPL-2.0-only or proprietary)"
-            ],
-            "authors": [
-                {
-                    "name": "Ibexa AS",
-                    "homepage": "https://ibexa.co",
-                    "email": "dev-team@ibexa.co"
-                },
-                {
-                    "name": "Novactive",
-                    "homepage": "http://www.novactive.us",
-                    "email": "s.morel@novactive.com"
-                }
-            ],
-            "description": "Ibexa Automated Translation Bundle provides interfaces to automatically translate a new content translation from different translation providers.",
-            "homepage": "https://github.com/ibexa/automated-translation",
-            "keywords": [
-                "deepl",
-                "googletranslate",
-                "ibexa",
-                "novactive",
-                "translation"
-            ],
-            "support": {
-                "source": "https://github.com/vardumper/automated-translation/tree/5.0"
-            },
-            "time": "2026-11-04T23:13:09+00:00"
-        },
-        {
-            "name": "ibexa/fieldtype-richtext",
-            "version": "v5.0.11",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ibexa/fieldtype-richtext.git",
-                "reference": "c529111e41017fe424deae54ffa13c265c030fe2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ibexa/fieldtype-richtext/zipball/c529111e41017fe424deae54ffa13c265c030fe2",
-                "reference": "c529111e41017fe424deae54ffa13c265c030fe2",
-                "shasum": ""
-            },
-            "require": {
-                "ext-dom": "*",
-                "ext-libxml": "*",
-                "ext-pdo": "*",
-                "ext-xsl": "*",
-                "ibexa/content-forms": "~5.0",
-                "ibexa/core": "~5.0",
-                "ibexa/http-cache": "~5.0",
-                "ibexa/rest": "~5.0",
-                "php": " >=8.3",
-                "symfony/asset": "^7.4",
-                "symfony/cache": "^7.4",
-                "symfony/config": "^7.4",
-                "symfony/dependency-injection": "^7.4",
-                "symfony/deprecation-contracts": "^3.0",
-                "symfony/form": "^7.4",
-                "symfony/http-kernel": "^7.4",
-                "symfony/options-resolver": "^7.4",
-                "symfony/security-core": "^7.4",
-                "symfony/translation": "^7.4",
-                "symfony/translation-contracts": "^3.0",
-                "symfony/validator": "^7.4",
-                "symfony/yaml": "^7.4",
-                "twig/twig": "^3.0"
-            },
-            "replace": {
-                "ezsystems/ezplatform-richtext": "*"
-            },
-            "require-dev": {
-                "dama/doctrine-test-bundle": "^8.2",
-                "ibexa/admin-ui": "~5.0",
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/design-engine": "~5.0",
-                "ibexa/doctrine-migrations": "~5.0",
-                "ibexa/doctrine-schema": "~5.0",
-                "ibexa/notifications": "~5.0",
-                "ibexa/rector": "~5.0",
-                "ibexa/search": "~5.0",
-                "ibexa/solr": "~5.0",
-                "ibexa/test-core": "~5.0",
-                "ibexa/twig-components": "~5.0",
-                "ibexa/user": "~5.0",
-                "matthiasnoback/symfony-config-test": "^5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^9.5",
-                "symfony/finder": "^7.4",
-                "symfony/notifier": "^7.4"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "5.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Ibexa\\FieldTypeRichText\\": "src/lib/",
-                    "Ibexa\\Tests\\FieldTypeRichText\\": "tests/lib/",
-                    "Ibexa\\Bundle\\FieldTypeRichText\\": "src/bundle/",
-                    "Ibexa\\Contracts\\FieldTypeRichText\\": "src/contracts/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "description": "Ibexa RichText Extension, including the RichText FieldType.",
-            "support": {
-                "source": "https://github.com/ibexa/fieldtype-richtext/tree/v5.0.11"
-            },
-            "time": "2026-11-05T14:01:30+00:00"
-        },
-        {
-            "name": "ibexa/http-cache",
-            "version": "v5.0.11",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ibexa/http-cache.git",
-                "reference": "d8f5f56fdb363cdb5080509d1a140a8fcd107c3a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ibexa/http-cache/zipball/d8f5f56fdb363cdb5080509d1a140a8fcd107c3a",
-                "reference": "d8f5f56fdb363cdb5080509d1a140a8fcd107c3a",
-                "shasum": ""
-            },
-            "require": {
-                "friendsofsymfony/http-cache": "^3.1",
-                "friendsofsymfony/http-cache-bundle": "^3.1.2",
-                "ibexa/core": "~5.0",
-                "ibexa/rest": "~5.0",
-                "php": " >=8.3",
-                "php-http/curl-client": "^2.1",
-                "psr/http-client": "^1.0",
-                "symfony/config": "^7.4",
-                "symfony/dependency-injection": "^7.4",
-                "symfony/event-dispatcher": "^7.4",
-                "symfony/http-foundation": "^7.4",
-                "symfony/http-kernel": "^7.4",
-                "symfony/routing": "^7.4",
-                "symfony/yaml": "^7.4",
-                "toflar/psr6-symfony-http-cache-store": "^4.2"
-            },
-            "replace": {
-                "ezsystems/ezplatform-http-cache": "*"
-            },
-            "require-dev": {
-                "guzzlehttp/psr7": "^2.7",
-                "ibexa/behat": "~5.0",
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/doctrine-migrations": "~5.0",
-                "ibexa/doctrine-schema": "~5.0",
-                "ibexa/rector": "~5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-                "phpspec/phpspec": "^7.1 || ^8.0",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^9.6",
-                "symfony/phpunit-bridge": "^7.4"
-            },
-            "type": "ibexa-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "5.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Ibexa\\HttpCache\\": "src/lib/",
-                    "Ibexa\\Bundle\\HttpCache\\": "src/bundle/",
-                    "Ibexa\\Contracts\\HttpCache\\": "src/contracts/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "(GPL-2.0-only or proprietary)"
-            ],
-            "authors": [
-                {
-                    "name": "Ibexa",
-                    "email": "dev-team@ibexa.co"
-                }
-            ],
-            "description": "HTTP cache handling for Ibexa DXP.",
-            "support": {
-                "source": "https://github.com/ibexa/http-cache/tree/v5.0.11"
-            },
-            "time": "2026-11-05T14:00:58+00:00"
-        },
-        {
             "name": "jean85/pretty-package-versions",
             "version": "2.1.1",
             "source": {
@@ -14362,71 +14110,6 @@
                 "source": "https://github.com/phar-io/version/tree/3.2.1"
             },
             "time": "2022-02-21T01:04:05+00:00"
-        },
-        {
-            "name": "php-http/curl-client",
-            "version": "2.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-http/curl-client.git",
-                "reference": "f59d6992065f44be8b8fb484dd678a919c27dbf2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-http/curl-client/zipball/f59d6992065f44be8b8fb484dd678a919c27dbf2",
-                "reference": "f59d6992065f44be8b8fb484dd678a919c27dbf2",
-                "shasum": ""
-            },
-            "require": {
-                "ext-curl": "*",
-                "php": "^8.1",
-                "php-http/discovery": "^1.6",
-                "php-http/httplug": "^2.0",
-                "php-http/message": "^1.2",
-                "psr/http-client": "^1.0",
-                "psr/http-factory-implementation": "^1.0",
-                "symfony/options-resolver": "^3.4 || ^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0"
-            },
-            "provide": {
-                "php-http/async-client-implementation": "1.0",
-                "php-http/client-implementation": "1.0",
-                "psr/http-client-implementation": "1.0"
-            },
-            "require-dev": {
-                "guzzlehttp/psr7": "^2.0",
-                "laminas/laminas-diactoros": "^2.0 || ^3.0",
-                "php-http/client-integration-tests": "^4.0",
-                "php-http/message-factory": "^1.1",
-                "phpunit/phpunit": "^9.6.17 || ^10.0 || ^11.0 || ^12.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Http\\Client\\Curl\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Михаил Красильников",
-                    "email": "m.krasilnikov@yandex.ru"
-                }
-            ],
-            "description": "PSR-18 and HTTPlug Async client with cURL",
-            "homepage": "http://php-http.org",
-            "keywords": [
-                "curl",
-                "http",
-                "psr-18"
-            ],
-            "support": {
-                "issues": "https://github.com/php-http/curl-client/issues",
-                "source": "https://github.com/php-http/curl-client/tree/2.4.0"
-            },
-            "time": "2025-12-09T12:02:56+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
@@ -16870,89 +16553,6 @@
             "time": "2026-12-21T06:49:43+00:00"
         },
         {
-            "name": "symfony/lock",
-            "version": "v7.4.26",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/lock.git",
-                "reference": "d91b83e6626302ea9ae41b3247a29e1e504097c5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/lock/zipball/d91b83e6626302ea9ae41b3247a29e1e504097c5",
-                "reference": "d91b83e6626302ea9ae41b3247a29e1e504097c5",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.2",
-                "psr/log": "^1|^2|^3"
-            },
-            "conflict": {
-                "doctrine/dbal": "<3.6",
-                "symfony/cache": "<6.4"
-            },
-            "require-dev": {
-                "doctrine/dbal": "^3.6|^4",
-                "predis/predis": "^1.1|^2.0",
-                "symfony/serializer": "^6.4|^7.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Symfony\\Component\\Lock\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jérémy Derussé",
-                    "email": "jeremy@derusse.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Creates and manages locks, a mechanism to provide exclusive access to a shared resource",
-            "homepage": "https://symfony.com",
-            "keywords": [
-                "cas",
-                "flock",
-                "locking",
-                "mutex",
-                "redlock",
-                "semaphore"
-            ],
-            "support": {
-                "source": "https://github.com/symfony/lock/tree/v7.4.26"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-12-08T20:27:02+00:00"
-        },
-        {
             "name": "symfony/polyfill-php81",
             "version": "v1.38.1",
             "source": {
@@ -17188,54 +16788,6 @@
                 }
             ],
             "time": "2025-12-08T11:19:18+00:00"
-        },
-        {
-            "name": "toflar/psr6-symfony-http-cache-store",
-            "version": "4.3.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Toflar/psr6-symfony-http-cache-store.git",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.1",
-                "symfony/cache": "^6.0 || ^7.0 || ^8.0",
-                "symfony/http-foundation": "^6.0 || ^7.0 || ^8.0",
-                "symfony/http-kernel": "^6.0 || ^7.0 || ^8.0",
-                "symfony/lock": "^6.0 || ^7.0 || ^8.0",
-                "symfony/options-resolver": "^6.0 || ^7.0 || ^8.0"
-            },
-            "require-dev": {
-                "symfony/phpunit-bridge": "^7.4 || ^8.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Toflar\\Psr6HttpCacheStore\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Yanick Witschi",
-                    "email": "yanick.witschi@terminal42.ch"
-                }
-            ],
-            "description": "An alternative store implementation for Symfony's HttpCache reverse proxy that supports auto-pruning of expired entries and cache invalidation by tags.",
-            "support": {
-                "issues": "https://github.com/Toflar/psr6-symfony-http-cache-store/issues",
-                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.1"
-            },
-            "time": "2026-11-12T10:32:20+00:00"
         }
     ],
     "aliases": [],

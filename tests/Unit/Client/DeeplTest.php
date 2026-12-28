@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Ibexa\Contracts\AutomatedTranslation\Exception\ClientNotConfiguredException;
 use vardumper\IbexaThemeTranslationsBundle\Client\Deepl;
 
 uses(PHPUnit\Framework\TestCase::class);
@@ -57,31 +56,12 @@ class FakeDeeplHttpClient
     }
 }
 
-it('getServiceAlias returns deepl', function () {
-    $client = new Deepl();
-
-    expect($client->getServiceAlias())->toBe('deepl');
+it('isConfigured returns true when an auth key is given', function () {
+    expect((new Deepl('test-key-123'))->isConfigured())->toBeTrue();
 });
 
-it('getServiceFullName returns Deepl', function () {
-    $client = new Deepl();
-
-    expect($client->getServiceFullName())->toBe('Deepl');
-});
-
-it('setConfiguration stores the auth key', function () {
-    $client = new Deepl();
-    // No exception means it worked
-    $client->setConfiguration(['authKey' => 'test-key-123']);
-
-    expect(true)->toBeTrue();
-});
-
-it('setConfiguration throws ClientNotConfiguredException when authKey is missing', function () {
-    $client = new Deepl();
-
-    expect(fn () => $client->setConfiguration([]))
-        ->toThrow(ClientNotConfiguredException::class);
+it('isConfigured returns false without an auth key', function () {
+    expect((new Deepl())->isConfigured())->toBeFalse();
 });
 
 it('supportsLanguage returns true for a directly supported code', function () {
@@ -121,13 +101,13 @@ it('supportsLanguage returns true for hyphenated supported codes', function () {
 });
 
 it('constructor accepts a custom language map', function () {
-    $client = new Deepl(['CUSTOM' => 'FR']);
+    $client = new Deepl('', ['CUSTOM' => 'FR']);
 
     expect($client->supportsLanguage('CUSTOM'))->toBeTrue();
 });
 
 it('supportsLanguage uses the 2-letter fallback key in custom language map', function () {
-    $client = new Deepl(['EN' => 'EN-US']);
+    $client = new Deepl('', ['EN' => 'EN-US']);
 
     expect($client->supportsLanguage('en-AU'))->toBeTrue();
 });
@@ -137,8 +117,7 @@ it('translate uses the free API endpoint when auth key ends with :fx', function 
     FakeDeeplHttpClient::$lastConfig = [];
     FakeDeeplHttpClient::$lastPost = [];
 
-    $client = new Deepl([], static fn (array $config) => new FakeDeeplHttpClient($config));
-    $client->setConfiguration(['authKey' => 'test-key:fx']);
+    $client = new Deepl('test-key:fx', [], static fn (array $config) => new FakeDeeplHttpClient($config));
     $translated = $client->translate('<deepl>Hello</deepl>', 'EN-GB', 'DE');
 
     expect($translated)->toBe('Hallo');
@@ -154,8 +133,7 @@ it('translate uses the pro API endpoint when auth key has no :fx suffix', functi
     FakeDeeplHttpClient::$lastConfig = [];
     FakeDeeplHttpClient::$lastPost = [];
 
-    $client = new Deepl([], static fn (array $config) => new FakeDeeplHttpClient($config));
-    $client->setConfiguration(['authKey' => 'pro-key']);
+    $client = new Deepl('pro-key', [], static fn (array $config) => new FakeDeeplHttpClient($config));
     $translated = $client->translate('<deepl>Hallo</deepl>', null, 'EN-GB');
 
     expect($translated)->toBe('Hello');
@@ -165,9 +143,8 @@ it('translate uses the pro API endpoint when auth key has no :fx suffix', functi
 });
 
 it('translate throws when target language code is invalid', function () {
-    $client = new Deepl([], static fn (array $config) => new FakeDeeplHttpClient($config));
-    $client->setConfiguration(['authKey' => 'test-key:fx']);
+    $client = new Deepl('test-key:fx', [], static fn (array $config) => new FakeDeeplHttpClient($config));
 
     expect(fn () => $client->translate('Hello', 'EN', 'INVALID_XX'))
-        ->toThrow(Ibexa\AutomatedTranslation\Exception\InvalidLanguageCodeException::class);
+        ->toThrow(vardumper\IbexaThemeTranslationsBundle\Client\InvalidLanguageCodeException::class);
 });

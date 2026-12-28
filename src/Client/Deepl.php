@@ -5,23 +5,15 @@ declare(strict_types=1);
 namespace vardumper\IbexaThemeTranslationsBundle\Client;
 
 use GuzzleHttp\Client;
-use Ibexa\AutomatedTranslation\Exception\InvalidLanguageCodeException;
-use Ibexa\Contracts\AutomatedTranslation\Client\ClientInterface;
-use Ibexa\Contracts\AutomatedTranslation\Exception\ClientNotConfiguredException;
 
 /**
- * Drop-in replacement for Ibexa\AutomatedTranslation\Client\Deepl that
- * auto-selects the free or pro API endpoint based on the auth key suffix.
+ * Direct DeepL API client (no ibexa/automated-translation dependency).
+ * Auto-selects the free or pro API endpoint based on the auth key suffix.
  *
  * Free keys end with ':fx'  → https://api-free.deepl.com
  * Pro  keys have no suffix  → https://api.deepl.com
- *
- * The class short name is intentionally kept as "Deepl" so that
- * ClientProvider resolves it to the config key 'deepl' (via reflection).
- * Since our bundle is loaded after IbexaAutomatedTranslationBundle, this
- * service overwrites the original in the ClientProvider registry.
  */
-final class Deepl implements ClientInterface
+class Deepl
 {
     private const API_PRO = 'https://api.deepl.com';
     private const API_FREE = 'https://api-free.deepl.com';
@@ -49,7 +41,6 @@ final class Deepl implements ClientInterface
         'PT' => 'PT-PT',
     ];
 
-    private string $authKey = '';
 
     /**
      * @var array<string, string>
@@ -61,34 +52,24 @@ final class Deepl implements ClientInterface
      */
     private $httpClientFactory;
 
-    public function __construct(array $languageMap = [], ?callable $httpClientFactory = null)
-    {
+    public function __construct(
+        private readonly string $authKey = '',
+        array $languageMap = [],
+        ?callable $httpClientFactory = null,
+    ) {
         $this->languageMap = $languageMap ?: self::DEFAULT_LANGUAGE_MAP;
         $this->httpClientFactory = $httpClientFactory;
     }
 
-    public function getServiceAlias(): string
+    public function isConfigured(): bool
     {
-        return 'deepl';
-    }
-
-    public function getServiceFullName(): string
-    {
-        return 'Deepl';
-    }
-
-    public function setConfiguration(array $configuration): void
-    {
-        if (!isset($configuration['authKey'])) {
-            throw new ClientNotConfiguredException('authKey is required');
-        }
-        $this->authKey = $configuration['authKey'];
+        return $this->authKey !== '';
     }
 
     public function translate(string $payload, ?string $from, string $to): string
     {
         if ($this->authKey === '') {
-            throw new ClientNotConfiguredException('DeepL authKey is not configured.');
+            throw new \RuntimeException('DeepL authKey is not configured.');
         }
 
         $baseUri = str_ends_with($this->authKey, ':fx') ? self::API_FREE : self::API_PRO; /* free keys end with ':fx', pro keys have no suffix */
@@ -159,6 +140,6 @@ final class Deepl implements ClientInterface
             return $this->languageMap[$code];
         }
 
-        throw new InvalidLanguageCodeException($languageCode, $this->getServiceAlias());
+        throw new InvalidLanguageCodeException($languageCode);
     }
 }

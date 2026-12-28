@@ -4,24 +4,20 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaThemeTranslationsBundle\Service;
 
-use Ibexa\AutomatedTranslation\ClientProvider;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
+use vardumper\IbexaThemeTranslationsBundle\Client\Deepl;
 
 final class DeeplTranslationService
 {
     public function __construct(
         private readonly LocaleConverterInterface $localeConverter,
-        private readonly ?ClientProvider $clientProvider = null,
+        private readonly ?Deepl $deepl = null,
     ) {
     }
 
     public function isConfigured(): bool
     {
-        if ($this->clientProvider === null) {
-            return false;
-        }
-
-        return array_key_exists('deepl', $this->clientProvider->getClients());
+        return $this->deepl?->isConfigured() ?? false;
     }
 
     /**
@@ -41,13 +37,11 @@ final class DeeplTranslationService
             throw new \RuntimeException('DeepL is not configured.');
         }
 
-        $client = $this->clientProvider->get('deepl');
-
         $posixTo = $this->localeConverter->convertToPOSIX($to) ?? $to; /* Ibexa 3-letter locale → POSIX so DeepL can resolve via 2-letter ISO 639-1 prefix */
         $posixFrom = $from !== null ? ($this->localeConverter->convertToPOSIX($from) ?? $from) : null;
 
         $wrapped = '<deepl>' . htmlspecialchars($text, ENT_XML1 | ENT_QUOTES) . '</deepl>'; /* XML wrapper prevents DeepL from mangling < > & with tag_handling=xml */
-        $result = $client->translate($wrapped, $posixFrom, $posixTo);
+        $result = $this->deepl->translate($wrapped, $posixFrom, $posixTo);
 
         if (preg_match('/<deepl>(.*?)<\/deepl>/s', $result, $matches)) {
             return html_entity_decode($matches[1], ENT_XML1 | ENT_QUOTES, 'UTF-8');

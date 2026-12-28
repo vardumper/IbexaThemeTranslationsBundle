@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use Doctrine\ORM\EntityManagerInterface;
-use Ibexa\AutomatedTranslation\ClientProvider;
-use Ibexa\Contracts\AutomatedTranslation\Client\ClientInterface;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -39,17 +37,14 @@ function deeplNotConfigured(): DeeplTranslationService
 /** Build a DeeplTranslationService whose mock client returns the given translation */
 function deeplConfigured(string $returnValue = '<deepl>Hallo</deepl>'): DeeplTranslationService
 {
-    $client = testMock(ClientInterface::class);
+    $client = testMock(\vardumper\IbexaThemeTranslationsBundle\Client\Deepl::class);
     $client->method('translate')->willReturn($returnValue);
-
-    $provider = testMock(ClientProvider::class);
-    $provider->method('getClients')->willReturn(['deepl' => $client]);
-    $provider->method('get')->with('deepl')->willReturn($client);
+    $client->method('isConfigured')->willReturn(true);
 
     $localeConverter = testMock(LocaleConverterInterface::class);
     $localeConverter->method('convertToPOSIX')->willReturnArgument(0);
 
-    return new DeeplTranslationService($localeConverter, $provider);
+    return new DeeplTranslationService($localeConverter, $client);
 }
 
 /** CSRF manager that accepts every token (default) — pass $valid=false to simulate rejection. */
@@ -419,17 +414,14 @@ it('deeplTranslateAction returns 422 when no source translation exists for the k
 });
 
 it('deeplTranslateAction returns 502 when DeepL throws an exception', function () {
-    $client = $this->createMock(ClientInterface::class);
+    $client = $this->createMock(\vardumper\IbexaThemeTranslationsBundle\Client\Deepl::class);
     $client->method('translate')->willThrowException(new RuntimeException('API error'));
-
-    $provider = $this->createMock(ClientProvider::class);
-    $provider->method('getClients')->willReturn(['deepl' => $client]);
-    $provider->method('get')->willReturn($client);
+    $client->method('isConfigured')->willReturn(true);
 
     $localeConverter = $this->createMock(LocaleConverterInterface::class);
     $localeConverter->method('convertToPOSIX')->willReturnArgument(0);
 
-    $deepl = new DeeplTranslationService($localeConverter, $provider);
+    $deepl = new DeeplTranslationService($localeConverter, $client);
 
     $target = new Translation('deu-DE', 'my.key', '');
     $source = new Translation('eng-GB', 'my.key', 'Hello');

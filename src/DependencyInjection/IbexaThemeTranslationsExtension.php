@@ -16,6 +16,7 @@ final class IbexaThemeTranslationsExtension extends Extension
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
+        $container->setParameter('ibexa_theme_translations.deepl.auth_key', $config['deepl']['auth_key']);
         $container->setParameter('ibexa_theme_translations.cache_dir', $config['cache_dir']);
         $container->setParameter('ibexa_theme_translations.default_language', $config['default_language']);
         $container->setParameter('ibexa_theme_translations.redis.enabled', $config['redis']['enabled']);
