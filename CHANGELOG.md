@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-28
+
+### Fixed
+
+- README: DeepL setup section order (was "4. Configure DeepL" before
+  "3. Run Migrations") and missing `.env` example for `DEEPL_AUTH_KEY`.
+
+
+
 ## [1.1.1] - 2026-12-28
 
 ### Added
