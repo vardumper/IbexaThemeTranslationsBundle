@@ -1,0 +1,51 @@
+name: Update Flex endpoint
+
+on:
+    push:
+        branches:
+            - main
+            - ibexa-5
+            - ibexa-6
+        paths:
+            - 'flex/**'
+            - '.github/workflows/flex-update.yml'
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    flex-update:
+        name: Sync flex/ to flex/main
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Sync flex/ to the flex/main branch
+              run: |
+                  set -euo pipefail
+                  SRC_SHA=$(git rev-parse HEAD)
+                  git config user.email "github-action[bot]@users.noreply.github.com"
+                  git config user.name "github-action[bot]"
+                  if git ls-remote --heads origin flex/main | grep -q flex/main; then
+                      git checkout -B flex/main origin/flex/main
+                  else
+                      git checkout --orphan flex/main
+                      git rm -rf . >/dev/null 2>&1 || true
+                  fi
+                  rm -rf flex
+                  git checkout "$SRC_SHA" -- flex
+                  python3 - "$SRC_SHA" <<'PY'
+                  import json, pathlib, sys
+                  for p in pathlib.Path('flex/recipes').glob('*.json'):
+                      d = json.load(open(p))
+                      for manifest in d['manifests'].values():
+                          manifest['ref'] = sys.argv[1]
+                      json.dump(d, open(p, 'w'), indent=4)
+                      open(p, 'a').write('\n')
+                  PY
+                  git add flex
+                  git commit -m "Update Flex endpoint ($SRC_SHA)" || echo 'Nothing to commit'
+                  git push origin flex/main
