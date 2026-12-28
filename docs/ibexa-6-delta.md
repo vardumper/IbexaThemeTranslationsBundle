@@ -29,3 +29,6 @@ fallout below.
 DeepL translation is inert on 6.0 until `ibexa/automated-translation` ships a
 6.0 release: `DeeplTranslationService` is unconfigured, the DeepL client
 registration is a no-op, and the DeepL tests are skipped. No other behavior changes.
+
+- `IbexaThemeTranslationsExtension`: drop the `Deepl` service definition when
+  `ClientInterface` is absent (container compilation otherwise fails).
