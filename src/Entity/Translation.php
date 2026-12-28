@@ -27,13 +27,13 @@ class Translation implements \JsonSerializable
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(name: 'language_code', length: 255)]
     private ?string $languageCode = null;
 
-    #[ORM\Column(length: 1000, nullable: true)]
+    #[ORM\Column(name: 'translation', length: 1000, nullable: true)]
     private ?string $translation = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(name: 'trans_key', length: 255)]
     private ?string $transKey = null;
 
     public function __construct(string $languageCode, string $transKey, ?string $translation = null)

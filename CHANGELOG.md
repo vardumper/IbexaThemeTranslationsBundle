@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- ORM entities (`Translation`, `TranslationDraft`): declare explicit column
+  names (`language_code`, `trans_key`, `translation`, `created_at`) instead of
+  relying on the host project's Doctrine naming strategy. Ibexa's default
+  entity manager uses `DefaultNamingStrategy`, so `languageCode`/`transKey`
+  were mapped to non-existent columns.
+- `TranslationsController` now injects the default entity manager
+  (`doctrine.orm.entity_manager`) instead of `doctrine.orm.default_entity_manager`.
+  The `#[AsEntityListener]` registrations only exist on the default EM, so
+  flushing via the other EM resolved `TranslationCacheInvalidationListener`
+  with `new $className()` and threw an `ArgumentCountError` on save.
+
 ## [2.0.1] - 2026-12-28
 
 ### Added

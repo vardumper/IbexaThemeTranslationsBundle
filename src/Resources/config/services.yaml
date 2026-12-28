@@ -76,7 +76,7 @@ services:
     # Controller
     vardumper\IbexaThemeTranslationsBundle\Controller\Admin\TranslationsController:
         arguments:
-            $entityManager: '@doctrine.orm.default_entity_manager'
+            $entityManager: '@doctrine.orm.entity_manager'
   
     # FieldType Registration
     vardumper\IbexaThemeTranslationsBundle\FieldType\Translation\Type:

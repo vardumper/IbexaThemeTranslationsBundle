@@ -18,16 +18,16 @@ class TranslationDraft
     /** @phpstan-ignore property.unusedType */
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(name: 'language_code', length: 255)]
     private string $languageCode;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(name: 'trans_key', length: 255)]
     private string $transKey;
 
-    #[ORM\Column(length: 1000, nullable: true)]
+    #[ORM\Column(name: 'translation', length: 1000, nullable: true)]
     private ?string $translation = null;
 
-    #[ORM\Column]
+    #[ORM\Column(name: 'created_at')]
     private \DateTimeImmutable $createdAt;
 
     public function __construct(string $languageCode, string $transKey, ?string $translation = null)
