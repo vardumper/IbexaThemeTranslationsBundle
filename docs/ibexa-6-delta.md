@@ -21,6 +21,14 @@ fallout below.
 - Tests: `AbstractQuery` mock → `Query`; `Expr::exists()` returns `Func`;
   `EntityRepository::$em` reflection (ORM 3 renamed `_em` → `em`).
 
+## Placeholders in translatable strings (#3, both trees, identical)
+
+`Twig\PlaceholderInterpolator`, the `needs_context` flag on the `l10n` filter,
+and the context-first `TranslationRuntime::l10n()` signature port verbatim —
+Twig 3.23+ / 3.32 handle `needs_context` the same on both lines, so no
+6.0-only fallout. Only the CHANGELOG heading differs (Unreleased entry above
+`[2.0.4]` instead of `[1.1.3]`).
+
 ## DeepL (both trees, identical)
 
 `Client\Deepl` calls the DeepL API directly with Guzzle (free/pro endpoint

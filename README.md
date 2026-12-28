@@ -137,6 +137,27 @@ bin/console doctrine:migrations:migrate
 
 </details>
 
+## Usage
+
+Render a translation with the `l10n` Twig filter:
+
+```twig
+{{ 'greeting'|l10n }}
+{{ 'greeting'|l10n('deu-DE') }}
+```
+
+Stored translation values may contain `{{ variable }}` placeholders, which are
+interpolated from the template context:
+
+```twig
+{# Stored value for "greeting": Hello {{ name }}! #}
+{{ 'greeting'|l10n }}  {# → Hello World! when name is "World" #}
+```
+
+Only plain variable paths are substituted (`{{ user.name }}`, `{{ items[0] }}`).
+Other Twig expressions (filters, function calls, …) and placeholders without a
+matching context variable are left untouched.
+
 ## Run Tests
 This library is fully unit tested with PEST. You can run the tests by executing the following commands in the root directory of the project.
 
