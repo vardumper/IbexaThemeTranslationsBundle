@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `{{ variable }}` placeholders in stored translation values are interpolated
+  from the Twig context when rendering via the `l10n` filter, e.g. a stored
+  value `Hello {{ name }}!` renders as `Hello World!` with `name` set in the
+  template. Only plain variable paths (`{{ user.name }}`, `{{ items[0] }}`)
+  are substituted; other Twig expressions and unresolvable placeholders are
+  left untouched.
+
 ## [1.1.3] - 2026-12-28
 
 ### Fixed

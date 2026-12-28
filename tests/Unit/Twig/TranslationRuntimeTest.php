@@ -28,7 +28,7 @@ it('returns the translation for the current language', function () {
 
     $runtime = makeRuntime($service, $resolver);
 
-    expect($runtime->l10n('hello'))->toBe('Hallo');
+    expect($runtime->l10n([], 'hello'))->toBe('Hallo');
 });
 
 it('uses the override language code when provided', function () {
@@ -43,7 +43,7 @@ it('uses the override language code when provided', function () {
 
     $runtime = makeRuntime($service, $resolver);
 
-    expect($runtime->l10n('hello', 'fra-FR'))->toBe('Bonjour');
+    expect($runtime->l10n([], 'hello', 'fra-FR'))->toBe('Bonjour');
 });
 
 it('falls back to the default language when translation is missing', function () {
@@ -59,7 +59,7 @@ it('falls back to the default language when translation is missing', function ()
 
     $runtime = makeRuntime($service, $resolver, 'eng-GB');
 
-    expect($runtime->l10n('hello'))->toBe('Hello');
+    expect($runtime->l10n([], 'hello'))->toBe('Hello');
 });
 
 it('does not fall back when the current language is already the default language', function () {
@@ -74,7 +74,7 @@ it('does not fall back when the current language is already the default language
 
     $runtime = makeRuntime($service, $resolver, 'eng-GB');
 
-    expect($runtime->l10n('hello'))->toBe('');
+    expect($runtime->l10n([], 'hello'))->toBe('');
 });
 
 it('returns the current-language translation without fallback when it is non-empty', function () {
@@ -89,5 +89,44 @@ it('returns the current-language translation without fallback when it is non-emp
 
     $runtime = makeRuntime($service, $resolver);
 
-    expect($runtime->l10n('hello'))->toBe('Hallo');
+    expect($runtime->l10n([], 'hello'))->toBe('Hallo');
+});
+
+it('interpolates {{ variable }} placeholders from the Twig context', function () {
+    $service = $this->createMock(TranslationServiceInterface::class);
+    $service->method('translate')->willReturn('Hello {{ name }}!');
+
+    $resolver = $this->createMock(LanguageResolverInterface::class);
+    $resolver->method('getCurrentLanguage')->willReturn('eng-GB');
+
+    $runtime = makeRuntime($service, $resolver);
+
+    expect($runtime->l10n(['name' => 'World'], 'greeting'))->toBe('Hello World!');
+});
+
+it('interpolates placeholders in the fallback translation', function () {
+    $service = $this->createMock(TranslationServiceInterface::class);
+    $service->method('translate')->willReturnMap([
+        ['greeting', 'deu-DE', ''],
+        ['greeting', 'eng-GB', 'Hello {{ name }}!'],
+    ]);
+
+    $resolver = $this->createMock(LanguageResolverInterface::class);
+    $resolver->method('getCurrentLanguage')->willReturn('deu-DE');
+
+    $runtime = makeRuntime($service, $resolver, 'eng-GB');
+
+    expect($runtime->l10n(['name' => 'Welt'], 'greeting'))->toBe('Hello Welt!');
+});
+
+it('leaves placeholders without a matching context variable untouched', function () {
+    $service = $this->createMock(TranslationServiceInterface::class);
+    $service->method('translate')->willReturn('Hello {{ name }}!');
+
+    $resolver = $this->createMock(LanguageResolverInterface::class);
+    $resolver->method('getCurrentLanguage')->willReturn('eng-GB');
+
+    $runtime = makeRuntime($service, $resolver);
+
+    expect($runtime->l10n([], 'greeting'))->toBe('Hello {{ name }}!');
 });
