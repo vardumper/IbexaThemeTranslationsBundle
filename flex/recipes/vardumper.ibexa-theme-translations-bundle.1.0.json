@@ -3,14 +3,16 @@
         "vardumper/ibexa-theme-translations-bundle": {
             "manifest": {
                 "bundles": {
-                    "vardumper\\IbexaThemeTranslationsBundle\\IbexaThemeTranslationsBundle": ["all"]
+                    "vardumper\\IbexaThemeTranslationsBundle\\IbexaThemeTranslationsBundle": [
+                        "all"
+                    ]
                 },
                 "copy-from-package": {
                     "flex/recipe/config/": "%CONFIG_DIR%/",
                     "flex/recipe/migrations/": "migrations/"
                 }
             },
-            "ref": "5b51bea13ff9f8595c5a8d1030ce2e38cd7f6d50"
+            "ref": "e877374c2d2369c67d2c38e90986cbef9c1139bd"
         }
     }
 }
