@@ -41,18 +41,16 @@ services:
     # Translation Service
     vardumper\IbexaThemeTranslationsBundle\Service\TranslationService: ~
 
-    # DeepL Translation Service — ClientProvider is optional (only in DIC when DeepL is configured)
+    # DeepL Translation Service — configured when ibexa_theme_translations.deepl.auth_key is set.
     vardumper\IbexaThemeTranslationsBundle\Service\DeeplTranslationService:
         arguments:
             $localeConverter: '@Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface'
-            $clientProvider: '@?Ibexa\AutomatedTranslation\ClientProvider'
+            $deepl: '@vardumper\IbexaThemeTranslationsBundle\Client\Deepl'
 
-    # Auto-endpoint DeepL client: replaces the bundled client in ClientProvider.
-    # Detects free (:fx suffix) vs pro keys and routes to the correct API host.
-    # Loaded after IbexaAutomatedTranslationBundle so it wins the 'deepl' slot.
+    # Direct DeepL API client. Detects free (:fx suffix) vs pro keys and routes to the correct API host.
     vardumper\IbexaThemeTranslationsBundle\Client\Deepl:
-        tags:
-            - { name: ibexa.automated_translation.client }
+        arguments:
+            $authKey: '%ibexa_theme_translations.deepl.auth_key%'
 
     vardumper\IbexaThemeTranslationsBundle\Service\TranslationServiceInterface:
         alias: vardumper\IbexaThemeTranslationsBundle\Service\TranslationService

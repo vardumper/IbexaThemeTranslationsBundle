@@ -86,11 +86,5 @@
         "git-hooks-init": "git config core.hooksPath .githooks",
         "test": "vendor/bin/pest",
         "test:unit": "vendor/bin/pest --testsuite=Unit"
-    },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/vardumper/automated-translation"
-        }
-    ]
+    }
 }

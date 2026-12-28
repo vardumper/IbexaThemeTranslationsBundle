@@ -16,6 +16,7 @@ final class IbexaThemeTranslationsExtension extends Extension
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
+        $container->setParameter('ibexa_theme_translations.deepl.auth_key', $config['deepl']['auth_key']);
         $container->setParameter('ibexa_theme_translations.cache_dir', $config['cache_dir']);
         $container->setParameter('ibexa_theme_translations.default_language', $config['default_language']);
         $container->setParameter('ibexa_theme_translations.redis.enabled', $config['redis']['enabled']);
@@ -23,12 +24,6 @@ final class IbexaThemeTranslationsExtension extends Extension
 
         $loader = new YamlFileLoader($container, new FileLocator(\dirname(__DIR__) . '/Resources/config'));
         $loader->load('services.yaml');
-
-        // The DeepL client implements an interface from ibexa/automated-translation,
-        // which has no Ibexa 6.0 release yet; drop its service when absent.
-        if (!\interface_exists('Ibexa\\Contracts\\AutomatedTranslation\\Client\\ClientInterface')) {
-            $container->removeDefinition('vardumper\\IbexaThemeTranslationsBundle\\Client\\Deepl');
-        }
 
         // The Redis tier needs a Redis adapter in the host app; only register it when enabled.
         if ($config['redis']['enabled']) {
