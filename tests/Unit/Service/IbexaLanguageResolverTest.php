@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Ibexa\Contracts\Core\Repository\LanguageService;
+use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
@@ -96,4 +98,37 @@ it('returns eng-GB as default when language list is empty', function () {
     $resolver = new IbexaLanguageResolver($siteAccessService, $configResolver);
 
     expect($resolver->getCurrentLanguage())->toBe('eng-GB');
+});
+
+it('returns all registered languages including ones no siteaccess uses', function () {
+    $siteAccessService = $this->createMock(SiteAccessServiceInterface::class);
+    $configResolver = $this->createMock(ConfigResolverInterface::class);
+    $languageService = $this->createMock(LanguageService::class);
+
+    $language = function (string $code) {
+        $mock = $this->createMock(Language::class);
+        $mock->method('getLanguageCode')->willReturn($code);
+
+        return $mock;
+    };
+
+    $languageService->method('loadLanguages')
+        ->willReturn([$language('eng-GB'), $language('ger-DE'), $language('fre-FR')]);
+
+    $resolver = new IbexaLanguageResolver($siteAccessService, $configResolver, $languageService);
+
+    expect($resolver->getAllLanguages())->toBe(['eng-GB', 'ger-DE', 'fre-FR']);
+});
+
+it('falls back to siteaccess languages when no LanguageService is available', function () {
+    $siteAccessService = $this->createMock(SiteAccessServiceInterface::class);
+    $configResolver = $this->createMock(ConfigResolverInterface::class);
+
+    $siteAccessService->method('getAll')->willReturn([new SiteAccess('en')]);
+    $configResolver->method('getParameter')
+        ->willReturn(['eng-GB']);
+
+    $resolver = new IbexaLanguageResolver($siteAccessService, $configResolver);
+
+    expect($resolver->getAllLanguages())->toBe(['eng-GB']);
 });

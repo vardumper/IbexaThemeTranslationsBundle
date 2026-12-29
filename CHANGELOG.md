@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Language drop-downs now list all languages registered in Ibexa,
+  including languages no siteaccess uses yet. Previously the bundle
+  only offered languages assigned to a siteaccess, so translations
+  could not be created before a new language was attached to one.
+  The create/edit form, list filter, key propagation, and DeepL
+  auto-translate targets all use the full language list now. (New
+  `LanguageResolverInterface::getAllLanguages()`; `getUsedLanguages()`
+  remains for siteaccess languages.)
 - Reset button in the admin translations list now uses the current Ibexa
   `ids-btn` classes (`ids-btn ids-btn--secondary ids-btn--medium`) instead
   of the removed `ibexa-btn` classes.

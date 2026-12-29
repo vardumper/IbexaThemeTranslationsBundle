@@ -157,7 +157,7 @@ final class TranslationsController extends Controller
 
             $autoTranslate = $request->request->getBoolean('auto_translate_deepl');
             if ($autoTranslate && $this->deeplTranslationService->isConfigured() && !empty($entity->getTranslation())) {
-                $targetLanguages = $this->languageResolver->getUsedLanguages();
+                $targetLanguages = $this->languageResolver->getAllLanguages();
                 $draftCount = 0;
                 $errors = [];
                 foreach ($targetLanguages as $targetLang) {

@@ -21,7 +21,7 @@ class TranslationTypeTest extends TypeTestCase
     protected function setUp(): void
     {
         $this->resolver = $this->createMock(LanguageResolverInterface::class);
-        $this->resolver->method('getUsedLanguages')->willReturn(['eng-GB', 'deu-DE']);
+        $this->resolver->method('getAllLanguages')->willReturn(['eng-GB', 'deu-DE']);
 
         parent::setUp();
     }

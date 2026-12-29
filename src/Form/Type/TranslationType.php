@@ -44,7 +44,7 @@ final class TranslationType extends AbstractType
             ],
         ]);
 
-        $languages = $this->languageResolver->getUsedLanguages();
+        $languages = $this->languageResolver->getAllLanguages();
         $languages = array_combine($languages, $languages);
 
         $builder->add('languageCode', ChoiceType::class, [

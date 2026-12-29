@@ -20,7 +20,7 @@ final class TranslationFilterType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $languages = $this->languageResolver->getUsedLanguages();
+        $languages = $this->languageResolver->getAllLanguages();
         sort($languages);
         $keys = $languages;
         $values = $languages;
