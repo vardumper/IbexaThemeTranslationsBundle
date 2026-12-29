@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- SBOM uploads now go to per-tree Dependency-Track child projects
+  (`ibexa-theme-translations-bundle-ibexa-5` / `-ibexa-6`) under the
+  shared parent project, auto-created by name on upload; the README
+  badge points at this tree's child project.
+- SBOMs are generated with Trivy 0.77.0, emitting CycloneDX 1.7
+  instead of 1.6.
+- `actions/cache` bumped to v5 (Node.js 24).
+
 ## [2.2.1] - 2026-12-29
 
 ### Fixed
