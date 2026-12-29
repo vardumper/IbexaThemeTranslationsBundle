@@ -18,6 +18,7 @@
         <img src="https://img.shields.io/github/v/release/vardumper/IbexaThemeTranslationsBundle" alt="Latest release" />
     </a>
     <img src="https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" />
+    <img src="src/Resources/badges/ibexa-5.svg" alt="Ibexa 5.x" />
 </p>
 
 This is a bundle for Ibexa DXP. It allows managing string translations for use in themes outside Ibexa's regular content object and translation logic.
