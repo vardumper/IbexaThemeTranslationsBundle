@@ -14,7 +14,7 @@
     <a href="https://packagist.org/packages/vardumper/ibexa-theme-translations-bundle" rel="nofollow">
         <img src="https://poser.pugx.org/vardumper/ibexa-theme-translations-bundle/downloads" />
     </a>
-    <img src="https://poser.pugx.org/vardumper/ibexa-theme-translations-bundle/v/stable" />
+    <img src="https://img.shields.io/github/v/release/vardumper/IbexaThemeTranslationsBundle" alt="Latest release" />
     <img src="https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" />
 </p>
 
@@ -59,7 +59,7 @@ composer require "vardumper/ibexa-theme-translations-bundle:^2.0.0"
 
 The bundle, its configuration, routes, and migrations are registered automatically.
 
-> Pin the major: `^1.1.0` stays on the Ibexa 5 line, `^2.0.0` on the Ibexa 6 line. An unversioned `composer require` picks the newest release (currently 2.0.0), which requires Ibexa 6.
+> Pin the major: `^1.1.0` stays on the Ibexa 5 line, `^2.0.0` on the Ibexa 6 line. An unversioned `composer require` picks the newest release (currently 2.2.0), which requires Ibexa 6.
 
 ### 3. Run Migrations
 
