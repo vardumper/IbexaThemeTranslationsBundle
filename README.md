@@ -1,15 +1,16 @@
-<table align="center" style="border-collapse:collapse !important; border:none !important;">
-  <tr style="border:0px none; border-top: 0px none !important;">
-    <td align="center" valign="middle" style="padding:0 1rem; border:none !important;">
-      <a href="https://cohesivo.com" target="_blank">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-white.svg" />
-          <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+<!-- Header logos: no <table> — GitHub strips inline styles from table/tr/td,
+     so border:none never reaches the browser and cells render with a 1px outline.
+     A centered <p> with inline-block images keeps both logos borderless. -->
+<p align="center">
+  <a href="https://cohesivo.com" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-white.svg" />
+      <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:inline-block; vertical-align:middle; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
+    </picture>
+  </a>
+  <!-- Translation icon: Flaticon https://www.flaticon.com/free-icon/translate_8361117 -->
+  <img src="src/Resources/badges/translation.png" style="display:inline-block; vertical-align:middle; margin-left:1rem; height:95px; width:auto; max-width:220px;" alt="Translation Icon" />
+</p>
 <h1 align="center">IbexaThemeTranslationsBundle</h1>
 
 <p align="center" dir="auto">
