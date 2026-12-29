@@ -184,10 +184,24 @@ fi
 printf "${YELLOW}Pest Unit Tests${NC}\n"
 if $HAS_PEST; then
     if RUN $PEST --testdox --colors=always; then
-      # All good, also re-generate clover.xml
-        $PEST --coverage --coverage-clover clover.xml
-        git add clover.xml
-        printf "${GREEN}Pest tests passed${NC}\n"
+      printf "${GREEN}Pest tests passed${NC}\n"
+      # Re-generate clover.xml and the coverage badge (coverage.svg) from it,
+      # then stage both so they ship in this commit. Staging happens here,
+      # before the verified-tree is recorded at the end of the hook, so
+      # pre-push sees the badge as part of the verified tree.
+      # Best-effort: without a coverage driver (xdebug/pcov) the coverage
+      # run fails but the plain test run above already passed, so warn
+      # instead of blocking the commit and leave the badge untouched.
+      if RUN $PEST --coverage --coverage-clover clover.xml; then
+        if RUN php bin/generate-coverage-badge.php clover.xml coverage.svg; then
+          git add clover.xml coverage.svg
+        else
+          printf "${RED}Failed to generate coverage badge (coverage.svg)${NC}\n"
+          PASS=false
+        fi
+      else
+        printf "${YELLOW}Coverage run failed (no xdebug/pcov driver?); skipping clover.xml and coverage.svg regeneration.${NC}\n"
+      fi
     else
       PASS=false
     fi
