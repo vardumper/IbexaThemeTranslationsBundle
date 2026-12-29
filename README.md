@@ -2,7 +2,10 @@
   <tr style="border:0px none; border-top: 0px none !important;">
     <td align="center" valign="middle" style="padding:0 1rem; border:none !important;">
       <a href="https://cohesivo.com" target="_blank">
-        <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-white.svg" />
+          <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
+        </picture>
       </a>
     </td>
   </tr>
