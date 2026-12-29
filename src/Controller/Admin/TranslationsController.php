@@ -190,16 +190,16 @@ final class TranslationsController extends Controller
 
                 if ($draftCount > 0) {
                     $this->addFlash('success', sprintf(
-                        'Automated translation created %d draft(s) for "%s" — pending approval.',
+                        'DeepL translation created %d draft(s) for "%s" — pending approval.',
                         $draftCount,
                         $entity->getTransKey()
                     ));
                 }
                 foreach ($errors as $error) {
-                    $this->addFlash('warning', 'Automated translation error — ' . $error);
+                    $this->addFlash('warning', 'DeepL translation error — ' . $error);
                 }
             } elseif ($autoTranslate && !$this->deeplTranslationService->isConfigured()) {
-                $this->addFlash('warning', 'Automated Translations service is not configured.');
+                $this->addFlash('warning', 'No DeepL API key provided, please configure DEEPL_AUTH_KEY.');
             } elseif ($autoTranslate && empty($entity->getTranslation())) {
                 $this->addFlash('warning', 'Source translation is empty — cannot auto-translate.');
             }
@@ -288,7 +288,7 @@ final class TranslationsController extends Controller
 
         if (!$this->deeplTranslationService->isConfigured()) {
             return new JsonResponse([
-                'error' => 'DeepL is not configured',
+                'error' => 'No DeepL API key provided, please configure DEEPL_AUTH_KEY.',
             ], Response::HTTP_SERVICE_UNAVAILABLE);
         }
 

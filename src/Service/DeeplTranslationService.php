@@ -34,7 +34,7 @@ final class DeeplTranslationService
     public function translate(string $text, ?string $from, string $to): string
     {
         if (!$this->isConfigured()) {
-            throw new \RuntimeException('DeepL is not configured.');
+            throw new \RuntimeException('No DeepL API key provided, please configure DEEPL_AUTH_KEY.');
         }
 
         $posixTo = $this->localeConverter->convertToPOSIX($to) ?? $to; /* Ibexa 3-letter locale → POSIX so DeepL can resolve via 2-letter ISO 639-1 prefix */

@@ -7,7 +7,7 @@ namespace vardumper\IbexaThemeTranslationsBundle\Client;
 use GuzzleHttp\Client;
 
 /**
- * Direct DeepL API client (no ibexa/automated-translation dependency).
+ * Direct DeepL API client via Guzzle.
  * Auto-selects the free or pro API endpoint based on the auth key suffix.
  *
  * Free keys end with ':fx'  → https://api-free.deepl.com
@@ -28,7 +28,7 @@ class Deepl
     ];
 
     /**
-     * Default language map — mirrors ibexa/automated-translation default_settings.yaml
+     * Default language map (POSIX locale → DeepL language code).
      */
     private const DEFAULT_LANGUAGE_MAP = [
         'ZH_TW' => 'ZH-HANT',
@@ -69,7 +69,7 @@ class Deepl
     public function translate(string $payload, ?string $from, string $to): string
     {
         if ($this->authKey === '') {
-            throw new \RuntimeException('DeepL authKey is not configured.');
+            throw new \RuntimeException('No DeepL API key provided, please configure DEEPL_AUTH_KEY.');
         }
 
         $baseUri = str_ends_with($this->authKey, ':fx') ? self::API_FREE : self::API_PRO; /* free keys end with ':fx', pro keys have no suffix */

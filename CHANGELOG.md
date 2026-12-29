@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- User-visible DeepL wording now names DeepL (direct Guzzle API calls)
+  instead of "Automated Translations": flash messages, admin templates,
+  and the not-configured error now read "No DeepL API key provided,
+  please configure DEEPL_AUTH_KEY." Behavior is otherwise unchanged.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
