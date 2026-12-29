@@ -1,11 +1,11 @@
 {
-  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.6",
-  "serialNumber": "urn:uuid:37b342d5-adf4-4460-9b0b-71eac9b6b32c",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:a4436192-48fd-499f-aa42-a1fb451c66c3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-29T08:34:11+00:00",
+    "timestamp": "2026-12-29T08:37:13+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.69.3"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "0410e16c-27cf-4695-b88b-90ce37289743",
+      "bom-ref": "6ba21119-b7ad-44a9-9a78-dac0d4a7bf83",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "5af0dcbc-9318-4415-818b-21d0bea23008",
+      "bom-ref": "1964a42b-4428-4e3b-891d-a5f7d4436945",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -5138,13 +5138,7 @@
   ],
   "dependencies": [
     {
-      "ref": "0410e16c-27cf-4695-b88b-90ce37289743",
-      "dependsOn": [
-        "5af0dcbc-9318-4415-818b-21d0bea23008"
-      ]
-    },
-    {
-      "ref": "5af0dcbc-9318-4415-818b-21d0bea23008",
+      "ref": "1964a42b-4428-4e3b-891d-a5f7d4436945",
       "dependsOn": [
         "pkg:composer/doctrine/doctrine-bundle@3.4.2",
         "pkg:composer/doctrine/doctrine-fixtures-bundle@4.3.1",
@@ -5170,6 +5164,12 @@
         "pkg:composer/symfony/validator@v8.2.2",
         "pkg:composer/symplify/easy-coding-standard@13.3.28",
         "pkg:composer/twig/twig@v3.32.1"
+      ]
+    },
+    {
+      "ref": "6ba21119-b7ad-44a9-9a78-dac0d4a7bf83",
+      "dependsOn": [
+        "1964a42b-4428-4e3b-891d-a5f7d4436945"
       ]
     },
     {
