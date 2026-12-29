@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-29
+
+### Changed
+
+- README header now shows a translation icon next to the Ibexa logo, and
+  the header `<table>` was replaced by a centered `<p>`: GitHub strips
+  inline styles from table cells, so the previous `border:none` never
+  applied and cells rendered with a 1px outline.
+
 ## [1.3.3] - 2026-12-29
 
 ### Changed
