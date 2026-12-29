@@ -61,7 +61,7 @@ jobs:
         # One child project per tree under the parent project
         # (ibexa-theme-translations-bundle), auto-created by name on upload;
         # version is the tree name, so each tree keeps its own findings.
-        if: github.event_name == 'push' && contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
+        if: contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
         run: |
           if [ "${{ github.ref_name }}" = "ibexa-5" ]; then
             TREE="ibexa-5"
@@ -76,7 +76,7 @@ jobs:
            -F "bom=@sbom.json"
 
       - name: Report child project UUIDs
-        if: github.event_name == 'push' && contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
+        if: contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
         run: |
           # DTRACK_API_URL points at the BOM endpoint; derive the API base from it.
           BASE="${{ secrets.DTRACK_API_URL }}"; BASE="${BASE%/*}"
