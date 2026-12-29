@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-29
+
+### Fixed
+
+- Stable version badge in the README now points at the latest release
+  (shields.io latest-release badge) instead of the dynamic poser
+  `v/stable` badge that lagged on the old 1.x tree; the install note
+  now names 2.2.0 as the current release.
+- ECS trailing-newline fix and dropped `--ansi` from the code-style
+  GitHub Action step.
+
 ## [1.3.0] - 2026-12-29
 
 ### Changed
