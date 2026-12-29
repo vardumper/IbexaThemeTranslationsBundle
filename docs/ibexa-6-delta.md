@@ -29,6 +29,12 @@ Twig 3.23+ / 3.32 handle `needs_context` the same on both lines, so no
 6.0-only fallout. Only the CHANGELOG heading differs (Unreleased entry above
 `[2.0.4]` instead of `[1.1.3]`).
 
+## Language deletion keeps translations (both trees, identical)
+
+`LanguageSyncEventSubscriber` now only handles `CreateLanguageEvent`;
+`DeleteLanguageEvent` is ignored, so translations and drafts survive
+language deletion. No 6.0-only fallout.
+
 ## All registered languages in drop-downs (both trees, identical)
 
 New `LanguageResolverInterface::getAllLanguages()` (via
