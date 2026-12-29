@@ -70,9 +70,10 @@ jobs:
           fi
           curl --fail -L -X "POST" "${{ secrets.DTRACK_API_URL }}" \
            -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
+           -F "autoCreate=true" \
            -F "projectName=ibexa-theme-translations-bundle-${TREE}" \
-           -F "parent=${{ secrets.DTRACK_PARENT_UID }}" \
-           -F "version=${TREE}" \
+           -F "projectVersion=${TREE}" \
+           -F "parentUUID=${{ secrets.DTRACK_PARENT_UID }}" \
            -F "bom=@sbom.json"
 
       - name: Report child project UUIDs
