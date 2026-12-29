@@ -85,6 +85,7 @@
         "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src",
         "git-hooks-init": "git config core.hooksPath .githooks",
         "test": "vendor/bin/pest",
-        "test:unit": "vendor/bin/pest --testsuite=Unit"
+        "test:unit": "vendor/bin/pest --testsuite=Unit",
+        "coverage:badge": "php bin/generate-coverage-badge.php clover.xml coverage.svg"
     }
 }

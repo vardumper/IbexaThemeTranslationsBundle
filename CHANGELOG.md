@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The pre-commit hook now regenerates `coverage.svg` from the fresh
+  `clover.xml` (via `bin/generate-coverage-badge.php`) and stages both
+  artifacts, instead of leaving the badge to the CI `code-coverage`
+  workflow. Without a coverage driver (xdebug/pcov) the coverage run
+  is skipped with a warning and the previous badge is kept.
+
 ## [1.3.2] - 2026-12-29
 
 ### Changed
