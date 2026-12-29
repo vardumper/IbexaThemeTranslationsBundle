@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-29
+
 ### Changed
 
 - Deleting a language in Ibexa no longer deletes the bundle's
@@ -13,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   only listens to `CreateLanguageEvent` (empty rows for every existing
   key); `DeleteLanguageEvent` is ignored, so translations survive
   language deletion.
+
+- User-visible DeepL wording now names DeepL (direct Guzzle API calls)
+  instead of "Automated Translations": flash messages, admin templates,
+  and the not-configured error now read "No DeepL API key provided,
+  please configure DEEPL_AUTH_KEY." Behavior is otherwise unchanged.
+
 
 ### Fixed
 
@@ -27,13 +35,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Reset button in the admin translations list now uses the current Ibexa
   `ids-btn` classes (`ids-btn ids-btn--secondary ids-btn--medium`) instead
   of the removed `ibexa-btn` classes.
-
-### Changed
-
-- User-visible DeepL wording now names DeepL (direct Guzzle API calls)
-  instead of "Automated Translations": flash messages, admin templates,
-  and the not-configured error now read "No DeepL API key provided,
-  please configure DEEPL_AUTH_KEY." Behavior is otherwise unchanged.
 
 ## [2.1.0] - 2026-12-28
 
