@@ -58,8 +58,28 @@ jobs:
         continue-on-error: false
 
       - name: Push SBOM to Dependency Track
+        # One child project per tree under the parent project
+        # (ibexa-theme-translations-bundle), auto-created by name on upload;
+        # version is the tree name, so each tree keeps its own findings.
+        if: github.event_name == 'push' && contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
         run: |
+          if [ "${{ github.ref_name }}" = "ibexa-5" ]; then
+            TREE="ibexa-5"
+          else
+            TREE="ibexa-6"
+          fi
           curl --fail -L -X "POST" "${{ secrets.DTRACK_API_URL }}" \
            -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
-           -F "project=${{ secrets.DTRACK_PROJECT_UID }}" \
+           -F "projectName=ibexa-theme-translations-bundle-${TREE}" \
+           -F "parent=${{ secrets.DTRACK_PARENT_UID }}" \
+           -F "version=${TREE}" \
            -F "bom=@sbom.json"
+
+      - name: Report child project UUIDs
+        if: github.event_name == 'push' && contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
+        run: |
+          # DTRACK_API_URL points at the BOM endpoint; derive the API base from it.
+          BASE="${{ secrets.DTRACK_API_URL }}"; BASE="${BASE%/*}"
+          curl --fail -s -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
+            "${BASE}/project?parent=${{ secrets.DTRACK_PARENT_UID }}" \
+            | python3 -c "import json,sys; [print(p['name'], p['uuid']) for p in json.load(sys.stdin)]"
