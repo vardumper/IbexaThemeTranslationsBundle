@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Deleting a language in Ibexa no longer deletes the bundle's
+  translations and drafts for it. `LanguageSyncEventSubscriber` now
+  only listens to `CreateLanguageEvent` (empty rows for every existing
+  key); `DeleteLanguageEvent` is ignored, so translations survive
+  language deletion.
+
 ### Fixed
 
 - Language drop-downs now list all languages registered in Ibexa,
