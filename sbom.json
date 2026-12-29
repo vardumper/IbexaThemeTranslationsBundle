@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:54b71559-59b6-475e-b6ce-52580352146b",
+  "serialNumber": "urn:uuid:e229beb0-e6ea-4311-b03d-2ef76e6eb99c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-29T08:32:03+00:00",
+    "timestamp": "2026-12-29T08:34:16+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "d3224725-5e68-4b5a-83f9-1b4068137417",
+      "bom-ref": "a714c927-b74e-47af-a202-50f1f63c952b",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "a72db448-b5fb-44e4-b4ef-d1e613ca91ec",
+      "bom-ref": "5ae637d5-3ca6-460b-8760-fb36cd46c33e",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -5258,7 +5258,7 @@
   ],
   "dependencies": [
     {
-      "ref": "a72db448-b5fb-44e4-b4ef-d1e613ca91ec",
+      "ref": "5ae637d5-3ca6-460b-8760-fb36cd46c33e",
       "dependsOn": [
         "pkg:composer/doctrine/doctrine-bundle@2.19.4",
         "pkg:composer/doctrine/doctrine-fixtures-bundle@4.3.1",
@@ -5287,9 +5287,9 @@
       ]
     },
     {
-      "ref": "d3224725-5e68-4b5a-83f9-1b4068137417",
+      "ref": "a714c927-b74e-47af-a202-50f1f63c952b",
       "dependsOn": [
-        "a72db448-b5fb-44e4-b4ef-d1e613ca91ec"
+        "5ae637d5-3ca6-460b-8760-fb36cd46c33e"
       ]
     },
     {
