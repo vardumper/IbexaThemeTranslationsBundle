@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaThemeTranslationsBundle\Service;
 
+use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
 
@@ -18,9 +19,15 @@ final class IbexaLanguageResolver implements LanguageResolverInterface
      */
     private ?array $usedLanguages = null;
 
+    /**
+     * @var string[]|null
+     */
+    private ?array $allLanguages = null;
+
     public function __construct(
         private readonly SiteAccessServiceInterface $siteAccessService,
         private readonly ConfigResolverInterface $configResolver,
+        private readonly ?LanguageService $languageService = null,
     ) {
     }
 
@@ -44,6 +51,34 @@ final class IbexaLanguageResolver implements LanguageResolverInterface
         }
 
         return $this->usedLanguages = array_values(array_unique($languages));
+    }
+
+    /**
+     * All language codes registered in Ibexa (memoized per request).
+     *
+     * Unlike getUsedLanguages(), this includes languages no siteaccess uses
+     * yet, so translations can be created before a language is assigned to
+     * a siteaccess. Falls back to the siteaccess languages when no
+     * LanguageService is available.
+     *
+     * @return string[]
+     */
+    public function getAllLanguages(): array
+    {
+        if ($this->allLanguages !== null) {
+            return $this->allLanguages;
+        }
+
+        if ($this->languageService === null) {
+            return $this->allLanguages = $this->getUsedLanguages();
+        }
+
+        $languages = [];
+        foreach ($this->languageService->loadLanguages() as $language) {
+            $languages[] = $language->getLanguageCode();
+        }
+
+        return $this->allLanguages = array_values(array_unique($languages));
     }
 
     /**

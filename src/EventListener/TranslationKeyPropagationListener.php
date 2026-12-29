@@ -45,7 +45,7 @@ final class TranslationKeyPropagationListener
         $this->pendingKeys = [];
 
         $em = $args->getObjectManager();
-        $activeLanguages = $this->languageResolver->getUsedLanguages();
+        $activeLanguages = $this->languageResolver->getAllLanguages();
 
         // One query for all pending keys instead of one per key.
         $existingByLanguage = $this->translationRepository->findLanguageCodesForKeys($keys);

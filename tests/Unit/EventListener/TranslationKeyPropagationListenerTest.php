@@ -36,7 +36,7 @@ it('queues the trans key on postPersist for Translation entities', function () {
         ->willReturn(['hello' => ['eng-GB']]);
 
     $resolver = $this->createMock(LanguageResolverInterface::class);
-    $resolver->method('getUsedLanguages')->willReturn(['eng-GB', 'deu-DE']);
+    $resolver->method('getAllLanguages')->willReturn(['eng-GB', 'deu-DE']);
 
     $em = $this->createMock(EntityManagerInterface::class);
     // Expects one persist (for 'deu-DE' which is missing)
@@ -70,7 +70,7 @@ it('does not persist a stub when all active languages already have the key', fun
         ->willReturn(['hello' => ['eng-GB', 'deu-DE']]);
 
     $resolver = $this->createMock(LanguageResolverInterface::class);
-    $resolver->method('getUsedLanguages')->willReturn(['eng-GB', 'deu-DE']);
+    $resolver->method('getAllLanguages')->willReturn(['eng-GB', 'deu-DE']);
 
     $em = $this->createMock(EntityManagerInterface::class);
     $em->expects($this->never())->method('persist');
