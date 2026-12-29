@@ -81,6 +81,6 @@ jobs:
         run: |
           # DTRACK_API_URL points at the BOM endpoint; derive the API base from it.
           BASE="${{ secrets.DTRACK_API_URL }}"; BASE="${BASE%/*}"
-          curl --fail -s -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
-            "${BASE}/project?parent=${{ secrets.DTRACK_PARENT_UID }}" \
-            | python3 -c "import json,sys; [print(p['name'], p['uuid']) for p in json.load(sys.stdin)]"
+          curl -s -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
+            "${BASE}/project" \
+            | python3 -c "import json,sys; [print(p['name'], p['uuid']) for p in json.load(sys.stdin) if 'ibexa-theme-translations-bundle' in p['name']]"
