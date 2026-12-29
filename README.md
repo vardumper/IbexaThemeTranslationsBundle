@@ -1,8 +1,8 @@
 <table align="center" style="border-collapse:collapse !important; border:none !important;">
   <tr style="border:0px none; border-top: 0px none !important;">
     <td align="center" valign="middle" style="padding:0 1rem; border:none !important;">
-      <a href="https://ibexa.co" target="_blank">
-        <img src="https://vardumper.github.io/extended-htmldocument/logo-ibexa.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Ibexa Logo" />
+      <a href="https://cohesivo.com" target="_blank">
+        <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
       </a>
     </td>
   </tr>
