@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Reset button in the admin translations list now uses the current Ibexa
+  `ids-btn` classes (`ids-btn ids-btn--secondary ids-btn--medium`) instead
+  of the removed `ibexa-btn` classes.
+
 ### Changed
 
 - User-visible DeepL wording now names DeepL (direct Guzzle API calls)
