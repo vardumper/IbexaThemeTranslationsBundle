@@ -31,7 +31,7 @@ it('translate throws RuntimeException when not configured', function () {
     $service = new DeeplTranslationService($this->createMock(LocaleConverterInterface::class), null);
 
     expect(fn () => $service->translate('Hello', null, 'deu-DE'))
-        ->toThrow(\RuntimeException::class, 'DeepL is not configured');
+        ->toThrow(\RuntimeException::class, 'No DeepL API key provided, please configure DEEPL_AUTH_KEY.');
 });
 
 it('translate wraps text, calls client, and unwraps XML response', function () {

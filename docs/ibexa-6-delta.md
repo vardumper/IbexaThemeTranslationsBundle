@@ -29,6 +29,13 @@ Twig 3.23+ / 3.32 handle `needs_context` the same on both lines, so no
 6.0-only fallout. Only the CHANGELOG heading differs (Unreleased entry above
 `[2.0.4]` instead of `[1.1.3]`).
 
+## "Automated Translations" wording → DeepL (both trees, identical)
+
+User-visible flash messages, admin templates, and not-configured errors
+now say DeepL / "No DeepL API key provided, please configure
+DEEPL_AUTH_KEY." instead of "Automated Translations". Pure wording; no
+6.0-only fallout. Historical CHANGELOG entries keep the old name.
+
 ## DeepL (both trees, identical)
 
 `Client\Deepl` calls the DeepL API directly with Guzzle (free/pro endpoint
