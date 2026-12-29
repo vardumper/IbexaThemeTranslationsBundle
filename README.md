@@ -14,7 +14,9 @@
     <a href="https://packagist.org/packages/vardumper/ibexa-theme-translations-bundle" rel="nofollow">
         <img src="https://poser.pugx.org/vardumper/ibexa-theme-translations-bundle/downloads" />
     </a>
-    <img src="https://img.shields.io/github/v/release/vardumper/IbexaThemeTranslationsBundle" alt="Latest release" />
+    <a href="https://github.com/vardumper/IbexaThemeTranslationsBundle/releases/latest" rel="nofollow">
+        <img src="https://img.shields.io/github/v/release/vardumper/IbexaThemeTranslationsBundle" alt="Latest release" />
+    </a>
     <img src="https://raw.githubusercontent.com/vardumper/IbexaThemeTranslationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" />
 </p>
 
