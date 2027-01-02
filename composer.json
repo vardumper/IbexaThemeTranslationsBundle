@@ -36,7 +36,7 @@
         "phpstan/phpstan": "^2.1.40",
         "friendsofphp/php-cs-fixer": "^3.94.2",
         "rector/swiss-knife": "^2.3.5",
-        "symplify/easy-coding-standard": "^13.0.4",
+        "symplify/easy-coding-standard": "^13.4.3",
         "pestphp/pest": ">=4.4.1",
         "doctrine/doctrine-fixtures-bundle": "^3.5|^4.3.1",
         "phpmd/phpmd": "^3.0"
