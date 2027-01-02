@@ -40,7 +40,7 @@ it('renders {{ variable }} placeholders from the template context end to end', f
         'greeting' => "{{ 'greeting'|l10n }}",
     ]));
     $twig->addExtension(new TranslationExtension());
-    $twig->addRuntimeLoader(new class($runtime) implements RuntimeLoaderInterface {
+    $twig->addRuntimeLoader(new class ($runtime) implements RuntimeLoaderInterface {
         public function __construct(private readonly TranslationRuntime $runtime)
         {
         }

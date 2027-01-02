@@ -24,7 +24,7 @@ afterEach(function () {
 /** PSR-6 pool mock whose getItem() returns the given item. */
 function makePool(CacheItemInterface $item): CacheItemPoolInterface
 {
-    return (new class('test') extends PHPUnit\Framework\TestCase {
+    return (new class ('test') extends PHPUnit\Framework\TestCase {
         public function pool(CacheItemInterface $item): CacheItemPoolInterface
         {
             $pool = $this->createMock(CacheItemPoolInterface::class);
@@ -37,7 +37,7 @@ function makePool(CacheItemInterface $item): CacheItemPoolInterface
 
 function makeHitItem(array $map): CacheItemInterface
 {
-    return (new class('test') extends PHPUnit\Framework\TestCase {
+    return (new class ('test') extends PHPUnit\Framework\TestCase {
         public function item(array $map): CacheItemInterface
         {
             $item = $this->createMock(CacheItemInterface::class);
@@ -51,7 +51,7 @@ function makeHitItem(array $map): CacheItemInterface
 
 function makeMissItem(): CacheItemInterface
 {
-    return (new class('test') extends PHPUnit\Framework\TestCase {
+    return (new class ('test') extends PHPUnit\Framework\TestCase {
         public function item(): CacheItemInterface
         {
             $item = $this->createMock(CacheItemInterface::class);

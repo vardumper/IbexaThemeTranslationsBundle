@@ -12,7 +12,7 @@ uses(PHPUnit\Framework\TestCase::class);
 /** PSR-6 item mock with the given hit state and value. */
 function makePsrItem(bool $hit, mixed $value = null): CacheItemInterface
 {
-    return (new class('test') extends PHPUnit\Framework\TestCase {
+    return (new class ('test') extends PHPUnit\Framework\TestCase {
         public function item(bool $hit, mixed $value): CacheItemInterface
         {
             $mock = $this->createMock(CacheItemInterface::class);

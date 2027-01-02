@@ -10,7 +10,7 @@ uses(PHPUnit\Framework\TestCase::class);
 
 function makeDraftRepo(QueryBuilder $qb): TranslationDraftRepository
 {
-    return new class($qb) extends TranslationDraftRepository {
+    return new class ($qb) extends TranslationDraftRepository {
         public function __construct(private QueryBuilder $qb)
         {
             // Skip parent constructor for isolated unit tests.
@@ -47,7 +47,7 @@ it('findByTransKey returns query result', function () {
 it('findOneByKeyAndLanguage delegates to findOneBy criteria', function () {
     $expected = new TranslationDraft('eng-GB', 'one.key', 'Value');
 
-    $repo = new class($expected) extends TranslationDraftRepository {
+    $repo = new class ($expected) extends TranslationDraftRepository {
         public function __construct(private TranslationDraft $expected)
         {
         }

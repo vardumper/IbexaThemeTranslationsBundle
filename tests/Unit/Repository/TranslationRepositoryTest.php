@@ -12,7 +12,7 @@ uses(PHPUnit\Framework\TestCase::class);
 
 function makeTranslationRepo(QueryBuilder $qb): TranslationRepository
 {
-    return new class($qb) extends TranslationRepository {
+    return new class ($qb) extends TranslationRepository {
         public function __construct(private QueryBuilder $qb)
         {
             // Intentionally skip parent constructor for pure unit testing.

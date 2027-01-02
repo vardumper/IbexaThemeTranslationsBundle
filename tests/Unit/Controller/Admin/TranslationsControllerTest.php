@@ -115,11 +115,11 @@ it('listAction executes filtering/pagination flow then fails on render without c
 
     $languageService = $this->createMock(LanguageService::class);
     $languageService->method('loadLanguages')->willReturn([
-        new class() {
+        new class () {
             public string $languageCode = 'eng-GB';
             public bool $enabled = true;
         },
-        new class() {
+        new class () {
             public string $languageCode = 'deu-DE';
             public bool $enabled = true;
         },
@@ -154,7 +154,7 @@ it('listAction accepts numeric string page and does not fail with TypeError', fu
 
     $languageService = $this->createMock(LanguageService::class);
     $languageService->method('loadLanguages')->willReturn([
-        new class() {
+        new class () {
             public string $languageCode = 'eng-GB';
             public bool $enabled = true;
         },
@@ -650,7 +650,7 @@ it('inlineSaveAction updates the entity and returns success', function () {
 it('exportAction returns a streamed CSV response with correct headers', function () {
     // Anonymous Query subclass (parent ctor needs an EM) that stubs toIterable()
     // so the controller's row-mapping logic runs without a database.
-    $query = new class() extends Doctrine\ORM\Query {
+    $query = new class () extends Doctrine\ORM\Query {
         public function __construct()
         {
             // Intentionally skip parent constructor for pure unit testing.
