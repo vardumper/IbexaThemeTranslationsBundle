@@ -42,7 +42,7 @@ it('substitutes nested paths', function () {
 });
 
 it('substitutes public object properties and getters', function () {
-    $user = new class() {
+    $user = new class () {
         public string $name = 'World';
 
         public function getRole(): string
